@@ -15,6 +15,12 @@
         "webHref": "index.html"
       },
       {
+        "label": "Moj račun / Prijavi se",
+        "icon": "◎",
+        "appHref": "prijava.html",
+        "webHref": "prijava.html"
+      },
+      {
         "label": "Čitin o Kur’ani",
         "icon": "▤",
         "appHref": "#romane",
