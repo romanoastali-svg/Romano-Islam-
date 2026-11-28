@@ -145,9 +145,9 @@ window.riFontControls={set,getPercent:()=>percent};
     const accountUrl = escapeText(new URL('prijava.html', root).href);
     const accountLink = '<a class="ri-menu-link" href="' + accountUrl + '">' +
       '<span class="ri-menu-icon" aria-hidden="true">◎</span>' +
-      '<span>Moj račun</span><b aria-hidden="true">›</b></a>';
-    return withFontControls(rendered.replace(menuContainers, (menu, open, close) =>
-      open.includes('ri-menu-items') ? menu.slice(0, -close.length) + accountLink + close : menu
+      '<span>Moj račun / Prijavi se</span><b aria-hidden="true">›</b></a>';
+    return withFontControls(rendered.replace(menuContainers, (menu, open) =>
+      open.includes('ri-menu-items') ? menu.replace('</a>', '</a>' + accountLink) : menu
     ));
   }
 
