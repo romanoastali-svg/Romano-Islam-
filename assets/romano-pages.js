@@ -141,14 +141,7 @@ window.riFontControls={set,getPercent:()=>percent};
       if (type === 't') return escapeText(value);
       return escapeJSON(type === 'q' ? JSON.stringify(value) : type === 'm' ? {...map.osnova, ...value} : value);
     });
-    const rendered = await renderMenu(html, snapshot);
-    const accountUrl = escapeText(new URL('prijava.html', root).href);
-    const accountLink = '<a class="ri-menu-link" href="' + accountUrl + '">' +
-      '<span class="ri-menu-icon" aria-hidden="true">◎</span>' +
-      '<span>Moj račun / Prijavi se</span><b aria-hidden="true">›</b></a>';
-    return withFontControls(rendered.replace(menuContainers, (menu, open) =>
-      open.includes('ri-menu-items') ? menu.replace('</a>', '</a>' + accountLink) : menu
-    ));
+    return withFontControls(await renderMenu(html, snapshot));
   }
 
   async function expand(source) {
