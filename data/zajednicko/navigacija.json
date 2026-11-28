@@ -15,7 +15,7 @@
         "webHref": "index.html"
       },
       {
-        "label": "Moj račun / Prijavi se",
+        "label": "Loguj se",
         "icon": "◎",
         "appHref": "prijava.html",
         "webHref": "prijava.html"
