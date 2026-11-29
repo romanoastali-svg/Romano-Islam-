@@ -9,6 +9,28 @@
   const languageSelect = $('ri-history-language');
   const paper = document.createElement('article');
   frame.append(paper);
+function protectReaderText(element) {
+  element.style.setProperty('user-select', 'none');
+  element.style.setProperty('-webkit-user-select', 'none');
+  element.style.setProperty('-webkit-touch-callout', 'none');
+  for (const kind of ['selectstart', 'dragstart', 'contextmenu', 'copy', 'cut']) {
+    element.addEventListener(kind, event => event.preventDefault());
+  }
+  for (const kind of ['copy', 'cut']) {
+    document.addEventListener(kind, event => {
+      if (event.target?.closest?.('input, textarea, [contenteditable]')) return;
+      const selection = document.getSelection();
+      if (!selection || selection.isCollapsed) return;
+      for (let index = 0; index < selection.rangeCount; index++) {
+        if (selection.getRangeAt(index).intersectsNode(element)) {
+          event.preventDefault();
+          return;
+        }
+      }
+    });
+  }
+}
+  protectReaderText(paper);
   const params = new URLSearchParams(location.search);
   const requestedSection = params.get('section');
   const storage = {
@@ -81,6 +103,13 @@
       title.textContent = page.title;
       paper.append(title);
     }
+    if (page.locked) {
+      const notice = document.createElement('p');
+      notice.textContent = 'Ova stranica je dostupna uz VIP pristup.';
+      paper.append(notice);
+      frame.scrollTop = 0;
+      return;
+    }
     const content = page.content[language];
     if (!content?.length) {
       const unavailable = document.createElement('p');
@@ -112,6 +141,49 @@
     return item;
   }
 
+  let vipClientPromise;
+  function vipClient() {
+    if (!vipClientPromise) vipClientPromise = (async () => {
+      if (!window.supabase?.createClient) {
+        await new Promise((resolve, reject) => {
+          const script = document.createElement('script');
+          script.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+          script.onload = resolve;
+          script.onerror = reject;
+          document.head.append(script);
+        });
+      }
+      const client = window.supabase.createClient(
+        'https://tvrssnhqmcthptusyynk.supabase.co',
+        'sb_publishable_Z7qgxUiOmOzWMOltfs86EQ_YmHPmGBt',
+        {auth: {detectSessionInUrl: false}}
+      );
+      client.auth.onAuthStateChange(event => {
+        if (event === 'SIGNED_OUT' && active) {
+          ++load;
+          pages = [];
+          search.replaceChildren();
+          message('Učitavanje knjige…');
+          setTimeout(() => open(active), 0);
+        }
+      });
+      return client;
+    })().catch(error => { vipClientPromise = undefined; throw error; });
+    return vipClientPromise;
+  }
+
+  async function loadVipPages(entry, from) {
+    const client = await vipClient();
+    const {data: sessionData, error: sessionError} = await client.auth.getSession();
+    if (sessionError) throw sessionError;
+    if (!sessionData.session) return new Map();
+    const {data, error} = await client.rpc('romano_library_book', {
+      p_section: entry.section, p_book: entry.id
+    });
+    if (error) throw error;
+    return new Map((data || []).filter(page => page.number >= from).map(page => [page.number, page]));
+  }
+
   async function open(entry, useRequestedPage = false) {
     const ticket = ++load;
     active = entry;
@@ -125,7 +197,13 @@
     try {
       const data = await RomanoData.book(entry, catalogSource);
       if (ticket !== load) return;
-      pages = data.pages;
+      const vipFrom = entry.vipFrom ?? (entry.section === 'tabari' && entry.id === 'tom-1' ? 20 : Infinity);
+      const vipPages = Number.isFinite(vipFrom)
+        ? await loadVipPages(entry, vipFrom).catch(() => new Map())
+        : new Map();
+      if (ticket !== load) return;
+      pages = data.pages.map(page => page.number < vipFrom ? page :
+        vipPages.get(page.number) ?? {number: page.number, title: page.title, content: {}, locked: true});
       const last = pages.at(-1).number;
       $('ri-history-contents').querySelector('summary').textContent = 'Sadržaj · ' + pages[0].number + '–' + last;
       pages.forEach((page, i) => {
@@ -166,6 +244,7 @@
     search.hidden = !query;
     if (!query) return;
     pages.forEach((page, index) => {
+      if (page.locked) return;
       const languages = language === 'bs' ? ['bs', 'ar'] : ['ar', 'bs'];
       for (const candidate of languages) {
         const block = page.content[candidate]?.find(item => match(item.text, query));
