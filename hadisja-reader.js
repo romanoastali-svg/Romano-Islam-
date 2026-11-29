@@ -172,9 +172,74 @@ async function load(lang,book,number){const key=lang+'-'+book+'/'+number;if(cach
  const data={text:item.text,number:item.hadithnumber??number};cache.set(key,data);if(cache.size>80)cache.delete(cache.keys().next().value);return data;
 }
 function setText(value,lang){content.textContent=String(value??'');content.dir=lang==='ara'?'rtl':'ltr';content.lang={ara:'ar',eng:'en',tur:'tr',bos:'bs'}[lang]}
-async function render(){sync();const {book,number,lang}=state;const token=[book,number,lang].join('|');
+// Only the approved pilot record is served from the private edition store.
+let vipClientPromise;
+let renderVersion = 0;
+function vipClient() {
+ if (vipClientPromise) return vipClientPromise;
+ vipClientPromise = (async () => {
+  if (!window.supabase?.createClient) {
+   await new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+    script.onload = resolve;
+    script.onerror = reject;
+    document.head.appendChild(script);
+   });
+  }
+  const client = window.supabase.createClient(
+   'https://tvrssnhqmcthptusyynk.supabase.co',
+   'sb_publishable_Z7qgxUiOmOzWMOltfs86EQ_YmHPmGBt',
+   { auth: { detectSessionInUrl: false } }
+  );
+  client.auth.onAuthStateChange(event => {
+   if (event === 'SIGNED_OUT' && state.book === 'bukhari' && state.number === 11) {
+    setTimeout(() => void render(), 0);
+   }
+  });
+  return client;
+ })().catch(error => { vipClientPromise = undefined; throw error; });
+ return vipClientPromise;
+}
+
+async function renderVipPilot(book, number, lang, version) {
+ const lock = $('hj-lock');
+ lock.hidden = false;
+ content.hidden = true;
+ setText('', lang);
+ msg('Provjeravam VIP pristup…');
+ try {
+  const client = await vipClient();
+  const { data: session, error: sessionError } = await client.auth.getSession();
+  if (sessionError) throw sessionError;
+  if (version !== renderVersion) return;
+  if (!session.session) {
+   msg('Prijavi se na web-stranici Romano Islam da provjeriš VIP pristup.');
+   return;
+  }
+  const { data, error } = await client.rpc('romano_hadisja_vip', {
+   p_book: book, p_number: number, p_lang: lang
+  });
+  if (version !== renderVersion) return;
+  if (error) {
+   if (error.code !== '42501') throw error;
+   msg('Hadis ' + number + ' zahtijeva VIP pristup.');
+   return;
+  }
+  lock.hidden = true;
+  content.hidden = false;
+  setText(data ?? (lang === 'bos'
+   ? 'Bosanski prijevod za ovaj hadis još nije unesen.'
+   : 'Ovo izdanje hadisa još nije dostupno.'), lang);
+  msg(friendly() + ' · Hadis ' + number + ' / ' + max());
+ } catch {
+  if (version === renderVersion) msg('Provjera VIP pristupa trenutno nije dostupna.');
+ }
+}
+async function render(){const version=++renderVersion;sync();const {book,number,lang}=state;const token=[book,number,lang].join('|');
  langs.querySelectorAll('button').forEach(b=>b.classList.toggle('selected',b.dataset.lang===lang));
  credit.textContent='Autor: Huseini Halil Ibn Ramadan — Romano Islam';
+ if(book==='bukhari'&&number===11){await renderVipPilot(book,number,lang,version);return}
  if(number>10){$('hj-lock').hidden=false;content.hidden=true;msg('Hadis '+number+' od '+max()+' je zaključan u probnoj verziji.');return}
  $('hj-lock').hidden=true;content.hidden=false;
  if(lang==='bos'){
