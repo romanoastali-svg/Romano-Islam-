@@ -172,7 +172,7 @@ async function load(lang,book,number){const key=lang+'-'+book+'/'+number;if(cach
  const data={text:item.text,number:item.hadithnumber??number};cache.set(key,data);if(cache.size>80)cache.delete(cache.keys().next().value);return data;
 }
 function setText(value,lang){content.textContent=String(value??'');content.dir=lang==='ara'?'rtl':'ltr';content.lang={ara:'ar',eng:'en',tur:'tr',bos:'bs'}[lang]}
-// Only the approved pilot record is served from the private edition store.
+// Check the same entitlement for every VIP hadith and language.
 let vipClientPromise;
 let renderVersion = 0;
 function vipClient() {
@@ -193,7 +193,11 @@ function vipClient() {
    { auth: { detectSessionInUrl: false } }
   );
   client.auth.onAuthStateChange(event => {
-   if (event === 'SIGNED_OUT' && state.book === 'bukhari' && state.number === 11) {
+   if (event === 'SIGNED_OUT' && state.number > 10) {
+    ++renderVersion;
+    content.hidden = true;
+    $('hj-lock').hidden = false;
+    setText('', state.lang);
     setTimeout(() => void render(), 0);
    }
   });
@@ -202,63 +206,74 @@ function vipClient() {
  return vipClientPromise;
 }
 
-async function renderVipPilot(book, number, lang, version) {
+async function authorizeVip(book, number, lang, version) {
  const lock = $('hj-lock');
  lock.hidden = false;
  content.hidden = true;
  setText('', lang);
  msg('Provjeravam VIP pristup…');
+
  try {
   const client = await vipClient();
   const { data: session, error: sessionError } = await client.auth.getSession();
   if (sessionError) throw sessionError;
-  if (version !== renderVersion) return;
+  if (version !== renderVersion) return null;
   if (!session.session) {
-   msg('Prijavi se na web-stranici Romano Islam da provjeriš VIP pristup.');
-   return;
+   msg('Prijavi se na Romano Islam da provjeriš VIP pristup.');
+   return null;
   }
+
   const { data, error } = await client.rpc('romano_hadisja_vip', {
    p_book: book, p_number: number, p_lang: lang
   });
-  if (version !== renderVersion) return;
+  if (version !== renderVersion) return null;
   if (error) {
    if (error.code !== '42501') throw error;
    msg('Hadis ' + number + ' zahtijeva VIP pristup.');
-   return;
+   return null;
   }
-  lock.hidden = true;
-  content.hidden = false;
-  setText(data ?? (lang === 'bos'
-   ? 'Bosanski prijevod za ovaj hadis još nije unesen.'
-   : 'Ovo izdanje hadisa još nije dostupno.'), lang);
-  msg(friendly() + ' · Hadis ' + number + ' / ' + max());
+
+  // Supabase returns null for an authorized request without a private edition.
+  return { text: typeof data === 'string' && data.trim() ? data : null };
  } catch {
   if (version === renderVersion) msg('Provjera VIP pristupa trenutno nije dostupna.');
+  return null;
  }
 }
-async function render(){const version=++renderVersion;sync();const {book,number,lang}=state;const token=[book,number,lang].join('|');
+async function render(){const version=++renderVersion;sync();const {book,number,lang}=state;
  langs.querySelectorAll('button').forEach(b=>b.classList.toggle('selected',b.dataset.lang===lang));
  credit.textContent='Autor: Huseini Halil Ibn Ramadan — Romano Islam';
- if(book==='bukhari'&&number===11){await renderVipPilot(book,number,lang,version);return}
- if(number>10){$('hj-lock').hidden=false;content.hidden=true;msg('Hadis '+number+' od '+max()+' je zaključan u probnoj verziji.');return}
- $('hj-lock').hidden=true;content.hidden=false;
+ let privateText = null;
+ if (number > 10) {
+  const access = await authorizeVip(book, number, lang, version);
+  if (version !== renderVersion || !access) return;
+  privateText = access.text;
+ }
+
+ $('hj-lock').hidden = true;
+ content.hidden = false;
+ if (privateText) {
+  setText(privateText, lang);
+  msg(friendly() + ' · Hadis ' + number + ' / ' + max());
+  return;
+ }
  if(lang==='bos'){
   setText('Učitavanje…',lang);
   try{
    const row=(await bosnianEdition(book)).find(item=>item.hadithnumber===number);
-   if(token!==[state.book,state.number,state.lang].join('|'))return;
+   if(version!==renderVersion)return;
    setText(row?.text||'Bosanski prijevod za ovaj hadis još nije unesen.',lang);
    msg(row?'Autorski bosanski prijevod':'Bosanski prijevod u pripremi');
   }catch{
-   if(token!==[state.book,state.number,state.lang].join('|'))return;
+   if(version!==renderVersion)return;
    setText('Prijevod nije dostupan bez prethodnog učitavanja.',lang);
   }
   return;
  }
  setText('Učitavanje…','eng');msg('Učitavanje hadisa '+number+'…');
- try{const result=await load(lang,book,number);if(token!==[state.book,state.number,state.lang].join('|'))return;
+ try{const result=await load(lang,book,number);if(version!==renderVersion)return;
  setText(result.text,lang);msg(friendly()+' · Hadis '+result.number+' / '+max())}
- catch(e){if(token!==[state.book,state.number,state.lang].join('|'))return;setText('Tekst trenutno nije dostupan. Pokušajte ponovo.', 'eng');msg('Greška učitavanja; provjeri vezu ili dostupnost prijevoda.')}
+ catch(e){if(version!==renderVersion)return;setText('Tekst trenutno nije dostupan. Pokušajte ponovo.', 'eng');msg('Greška učitavanja; provjeri vezu ili dostupnost prijevoda.')}
 }
 sel.addEventListener('change',()=>{
  if(sel.value.startsWith('library:')){
@@ -273,7 +288,7 @@ sel.addEventListener('change',()=>{
 $('hj-back').addEventListener('click',()=>move(-1));$('hj-next').addEventListener('click',()=>move(1));
 const finder=$('hj-find-number');function findNumber(){jump(finder.value)}
 $('hj-find-button')?.addEventListener('click',findNumber);finder?.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();findNumber()}});
-$('hj-unlock')?.addEventListener('click',()=>msg('Kupovina još nije povezana. VIP je samo demonstracijski prikaz.'));
+$('hj-unlock')?.addEventListener('click',()=>msg('Ako ti je dodijeljen VIP pristup, prijavi se svojim računom. Kupovina još nije povezana.'));
 $('hj-code-button')?.addEventListener('click',()=>msg('Aktivacijski kodovi još nisu dostupni bez sigurne serverske provjere.'));
 initInput();
 
