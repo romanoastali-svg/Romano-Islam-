@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "b38b57a045b3f554f30d50528731807a5e485915c7838a890c22a069c37fd2a8",
+  "version": "f2c64131b32393dfa99f13683a6826ce7135a3d95edb5a16d6ca8d7664b30df1",
   "sections": {
     "angluni": "Angluni Strana",
     "curani": "Čitin o Kur’ani",
@@ -47,19 +47,19 @@
       "id": "izvor-ri-ajeti-ajeteja-poveznice-3ff3fdc93c00e8db07",
       "section": "curani",
       "kind": "page-content",
-      "title": "Čitin o Kur’ani",
+      "title": "Ajeti Ajeteja",
       "path": "curani/izvor-ri-ajeti-ajeteja-poveznice-3ff3fdc93c00e8db07.json",
-      "updatedAt": "2026-11-20",
-      "version": "666b643cb362c7a211b822d0696fce48f134d9c64583edbf0b449612c3a5419f"
+      "updatedAt": "2026-11-24",
+      "version": "78d0569aa10722ca4aae7fb1c48b4ed9af8fa481b0325f92c13c4544a6ce6ccc"
     },
     {
       "id": "izvor-romane-prevod-cf9efe1e51965eaafe",
       "section": "curani",
       "kind": "page-content",
-      "title": "Čitin o Kur’ani",
+      "title": "Romane prijevod",
       "path": "curani/izvor-romane-prevod-cf9efe1e51965eaafe.json",
-      "updatedAt": "2026-11-20",
-      "version": "159c907101699000fd07cc8f46a37b2fbe529261c415be9beccda17319c6b863"
+      "updatedAt": "2026-11-24",
+      "version": "dcd178caec882cbf7b008a7768974b3e33450f8b7fe765ebe1825cfa3d11cfd1"
     },
     {
       "id": "kuranski-tekst",
@@ -212,7 +212,8 @@
       "title": "Historia Tabaria · tom 1",
       "path": "tabari/tom-1.json",
       "updatedAt": "2026-11-20",
-      "version": "7fe0b7ec394fa777417ed585cd3f10059602aaed24ccacf5b9bf75fdb38c3f2b"
+      "version": "21232e9e6e50b26d2bcfd7f25b1198d6b806ebdf70cdb830f6d7706c9b15f995",
+      "vipFrom": 20
     },
     {
       "id": "dijeljeni-tekst",
@@ -222,6 +223,15 @@
       "path": "zajednicko/dijeljeni-tekst.json",
       "updatedAt": "2026-11-20",
       "version": "ba0dda51e94ab30d0cd1560a2548d775eaebf60e2f207765af1ee8059c9717b6"
+    },
+    {
+      "id": "navigacija",
+      "section": "zajednicko",
+      "kind": "page-content",
+      "title": "Navigacija ROMANO ISLAM",
+      "path": "zajednicko/navigacija.json",
+      "updatedAt": "2026-11-20",
+      "version": "5e62e0c4989585c5a2ad07a972243bc02b6e4c5ad6ae2ba12528377fe7e48c11"
     }
   ]
 }
