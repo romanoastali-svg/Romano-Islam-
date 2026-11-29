@@ -302,6 +302,29 @@ const searchButton=document.createElement('button');searchButton.type='submit';s
 searchForm.append(searchInput,searchButton);
 const searchStatus=document.createElement('p');searchStatus.id='hj-word-status';searchStatus.setAttribute('role','status');searchStatus.setAttribute('aria-live','polite');
 const searchResults=document.createElement('div');searchResults.id='hj-word-results';searchResults.className='hj-word-results';
+function protectReaderText(element) {
+  element.style.setProperty('user-select', 'none');
+  element.style.setProperty('-webkit-user-select', 'none');
+  element.style.setProperty('-webkit-touch-callout', 'none');
+  for (const kind of ['selectstart', 'dragstart', 'contextmenu', 'copy', 'cut']) {
+    element.addEventListener(kind, event => event.preventDefault());
+  }
+  for (const kind of ['copy', 'cut']) {
+    document.addEventListener(kind, event => {
+      if (event.target?.closest?.('input, textarea, [contenteditable]')) return;
+      const selection = document.getSelection();
+      if (!selection || selection.isCollapsed) return;
+      for (let index = 0; index < selection.rangeCount; index++) {
+        if (selection.getRangeAt(index).intersectsNode(element)) {
+          event.preventDefault();
+          return;
+        }
+      }
+    });
+  }
+}
+protectReaderText(content);
+protectReaderText(searchResults);
 searchPanel.append(searchLabel,searchForm,searchStatus,searchResults);
 const nav=$('hj-back')?.closest('.hj-nav');
 if(nav)nav.parentNode.insertBefore(searchPanel,nav);
