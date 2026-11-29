@@ -288,8 +288,106 @@ sel.addEventListener('change',()=>{
 $('hj-back').addEventListener('click',()=>move(-1));$('hj-next').addEventListener('click',()=>move(1));
 const finder=$('hj-find-number');function findNumber(){jump(finder.value)}
 $('hj-find-button')?.addEventListener('click',findNumber);finder?.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();findNumber()}});
-$('hj-unlock')?.addEventListener('click',()=>msg('Ako ti je dodijeljen VIP pristup, prijavi se svojim računom. Kupovina još nije povezana.'));
-$('hj-code-button')?.addEventListener('click',()=>msg('Aktivacijski kodovi još nisu dostupni bez sigurne serverske provjere.'));
+const unlock = $('hj-unlock') || document.createElement('button');
+unlock.id = 'hj-unlock';
+unlock.type = 'button';
+unlock.classList.add('hj-lang');
+const romane = document.createElement('span');
+romane.lang = 'rom';
+romane.textContent = 'Otključin celo biblioteka';
+const bosanski = document.createElement('span');
+bosanski.lang = 'bs';
+bosanski.textContent = 'Otključaj kompletnu biblioteku';
+unlock.replaceChildren(romane, document.createElement('br'), bosanski);
+const bosanskiTab = langs.querySelector('[data-lang="bos"]');
+if (bosanskiTab) bosanskiTab.after(unlock);
+else langs.appendChild(unlock);
+$('hj-code-input')?.closest('.hj-code')?.remove();
+$('hj-lock')?.querySelector('.hj-note')?.remove();
+
+const checkoutStatus = document.createElement('p');
+checkoutStatus.className = 'hj-status';
+checkoutStatus.setAttribute('role', 'status');
+checkoutStatus.hidden = true;
+langs.after(checkoutStatus);
+
+function checkoutMessage(text) {
+ checkoutStatus.textContent = text;
+ checkoutStatus.hidden = !text;
+}
+
+async function hasLibraryAccess(client) {
+ const { error } = await client.rpc('romano_hadisja_vip', {
+  p_book: 'bukhari', p_number: 11, p_lang: 'ara',
+ });
+ if (error && error.code !== '42501') throw error;
+ return !error;
+}
+
+async function openLibraryCheckout() {
+ if (unlock.disabled) return;
+ unlock.disabled = true;
+ checkoutMessage('Provjeravam prijavu…');
+ try {
+  const client = await vipClient();
+  const { data, error } = await client.auth.getSession();
+  if (error) throw error;
+  if (!data.session || data.session.user.is_anonymous) {
+   checkoutMessage('Prijavi se za nastavak na uplatu.');
+   const login = new URL('prijava.html', location.href);
+   login.searchParams.set('vip', 'checkout');
+   location.assign(login.href);
+   return;
+  }
+  if (await hasLibraryAccess(client)) {
+   checkoutMessage('VIP pristup je aktivan.');
+   jump(Math.max(11, state.number));
+   return;
+  }
+
+  checkoutMessage('Otvaram Stripe testnu uplatu…');
+  const response = await fetch(
+   'https://tvrssnhqmcthptusyynk.supabase.co/functions/v1/romano-stripe-test-checkout',
+   { method: 'POST', headers: { Authorization: 'Bearer ' + data.session.access_token } },
+  );
+  const result = await response.json();
+  if (!response.ok) {
+   checkoutMessage(response.status === 403
+    ? 'Testna uplata je dostupna samo probnom računu.'
+    : 'Stripe uplata se trenutno ne može otvoriti. Pokušaj ponovo.');
+   return;
+  }
+  if (typeof result.url !== 'string' || new URL(result.url).origin !== 'https://checkout.stripe.com') {
+   throw new Error('Invalid Checkout URL');
+  }
+  location.assign(result.url);
+ } catch {
+  checkoutMessage('Trenutno ne mogu provjeriti pristup ili otvoriti uplatu. Pokušaj ponovo.');
+ } finally {
+  unlock.disabled = false;
+ }
+}
+unlock.addEventListener('click', openLibraryCheckout);
+
+async function checkPaymentReturn() {
+ checkoutMessage('Provjeravam potvrdu testne uplate…');
+ try {
+  const client = await vipClient();
+  const { data, error } = await client.auth.getSession();
+  if (error || !data.session || data.session.user.is_anonymous) throw new Error('Missing session');
+  for (let attempt = 0; attempt < 5; attempt++) {
+   if (await hasLibraryAccess(client)) {
+    checkoutMessage('VIP pristup je aktivan.');
+    if (state.number <= 10) jump(11);
+    return;
+   }
+   if (attempt < 4) await new Promise(resolve => setTimeout(resolve, 2000));
+  }
+  checkoutMessage('VIP još nije aktivan. Prije ponovne uplate provjeri prethodnu uplatu.');
+ } catch {
+  checkoutMessage('Potvrda VIP pristupa trenutno nije dostupna.');
+ }
+}
 initInput();
 
 // Tekstualna pretraga samo unutar izabrane zbirke i jezika.
@@ -407,4 +505,16 @@ const control=num.closest('div');if(control&&!$('hj-total')){const total=documen
 // Chapters are optional and appear after the original book/index metadata is loaded.
 const bookWrap=sel.closest('div');if(bookWrap&&!$('hj-chapter')){const wrapper=document.createElement('div');wrapper.className='hj-chapter-wrap';const label=document.createElement('label');label.htmlFor='hj-chapter';label.textContent='Poglavlja (ako su navedena u izvoru)';const select=document.createElement('select');select.id='hj-chapter';const opt=document.createElement('option');opt.value='';opt.textContent='Sva poglavlja';select.appendChild(opt);select.addEventListener('change',()=>{if(select.value)jump(select.value)});wrapper.append(label,select);bookWrap.appendChild(wrapper)}
 sync();render();loadIndex(state.book);loadChapters(state.lang,state.book);
+
+const checkoutPage = new URL(location.href);
+const checkoutIntent = checkoutPage.searchParams.get('vip') === 'checkout';
+const stripeResult = checkoutPage.searchParams.get('stripe_test');
+if (checkoutIntent || stripeResult) {
+ checkoutPage.searchParams.delete('vip');
+ checkoutPage.searchParams.delete('stripe_test');
+ history.replaceState(history.state, '', checkoutPage.href);
+ if (stripeResult === 'success') void checkPaymentReturn();
+ else if (stripeResult === 'cancel') checkoutMessage('Testna uplata je prekinuta.');
+ else if (checkoutIntent) void openLibraryCheckout();
+}
 })();
