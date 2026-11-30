@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enciklopedia Hadisja · Romano Islam</title>
+<link rel="stylesheet" href="hadisja-style.css">
+<style>
+  *,*::before,*::after {box-sizing:border-box}
+  html {background:#05251b;color:#f4ecd2; color-scheme:dark}
+  body {margin:0; font-family:system-ui,sans-serif}
+  .app-top {display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:.7rem;padding:.75rem 1rem;background:#0b291e;border-bottom:1px solid #a5833e}
+  .app-top a {color:#f5dca1;text-decoration:none}
+  .app-top strong {font:700 clamp(.85rem,4vw,1.3rem) Georgia,serif;letter-spacing:.08em;color:#f5dca1}
+  .app-logo {justify-self:end}
+  .app-logo img {display:block;width:3.15rem;height:3.15rem;object-fit:contain}
+  main {max-width:77rem;margin:0 auto;padding:.7rem clamp(.7rem,3vw,1.8rem) 2.2rem}
+  .page-title {text-align:center;padding:.35rem 0 1rem}
+  .page-title img {display:block;width:clamp(68px,15vw,96px);max-height:104px;object-fit:contain;margin:0 auto .5rem}
+  h1 {font:700 clamp(1.35rem,4vw,2rem) Georgia,serif;color:#f4d282;margin:.35rem 0}
+  #hadisja-reader #enc-text {--enc-font:20px;font-size:var(--enc-font)}
+  #enc-text p {font-size:1em;line-height:1.7}
+  #enc-text [lang=ar] {font:1.3em/1.8 Amiri,serif}
+  #enc-search,#enc-results {width:100%}
+  #enc-status {overflow-wrap:anywhere}
+  .enc-topics {margin:.85rem 0}
+  :focus-visible {outline:2px solid #ffe2a0;outline-offset:3px}
+</style>
+<script src="assets/romano-data.js" defer></script>
+</head>
+<body>
+<header class="app-top">
+  <a href="index.html" aria-label="Povratak na početnu">← Palal</a>
+  <strong>ROMANO ISLAM</strong>
+  <a href="index.html" class="app-logo" aria-label="Početna"><img src="assets/images/82ade00fad9013e0a06a1f62.png" alt=""></a>
+</header>
+<main>
+  <div class="page-title">
+    <img src="hadisja-knjiga.png" alt="">
+    <h1>Enciklopedia Hadisja</h1>
+  </div>
+  <div id="hadisja-reader">
+    <div id="enc-reader">
+      <div class="hj-controls">
+        <div>
+          <label for="enc-collection">Enciklopedija hadisa</label>
+          <select id="enc-collection"><option>Enciklopedija hadisa</option></select>
+        </div>
+        <div>
+          <label for="enc-number">Broj hadisa</label>
+          <input id="enc-number" type="number" inputmode="numeric" min="1" step="1" disabled>
+        </div>
+      </div>
+      <div class="hj-controls enc-topics">
+        <div><label for="enc-topic">Tema</label><select id="enc-topic" disabled></select></div>
+        <div><label for="enc-chapter">Poglavlje</label><select id="enc-chapter" disabled></select></div>
+      </div>
+      <div class="hj-langs" role="group" aria-label="Veličina slova">
+        <button id="enc-larger" type="button" aria-label="A+ Povećaj slova">A+</button>
+        <button id="enc-smaller" type="button" aria-label="A− Smanji slova">A−</button>
+      </div>
+      <p class="hj-status" id="enc-status" role="status" aria-live="polite">Učitavam enciklopediju iz Romano Islam Huba…</p>
+      <article id="enc-text" class="hj-text" aria-label="Tekst hadisa"></article>
+      <div class="hj-nav">
+        <button id="enc-prev" type="button" disabled>← Palal</button>
+        <button id="enc-next" type="button" disabled>Anglal →</button>
+      </div>
+      <div class="hj-controls enc-topics">
+        <div>
+          <label for="enc-search">Rode · Pretraga po riječima</label>
+          <input id="enc-search" type="search" disabled>
+        </div>
+        <div>
+          <label for="enc-results">Izaberi hadis</label>
+          <select id="enc-results" disabled></select>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<script>
+'use strict';
+const hubPath = 'hadisja/enciklopedia-bs.json';
+const search = document.querySelector('#enc-search');
+const choices = document.querySelector('#enc-results');
+const number = document.querySelector('#enc-number');
+const topic = document.querySelector('#enc-topic');
+const chapter = document.querySelector('#enc-chapter');
+const status = document.querySelector('#enc-status');
+const article = document.querySelector('#enc-text');
+const previous = document.querySelector('#enc-prev');
+const next = document.querySelector('#enc-next');
+let entries = [];
+let matches = [];
+let selected = 0;
+let fontSize = 20;
+const children = new Map();
+const scope = new Map();
+
+function descendants(id) {
+  if (scope.has(id)) return scope.get(id);
+  const group = new Set([id]);
+  for (const category of children.get(id) || []) {
+    for (const child of descendants(category.id)) group.add(child);
+  }
+  scope.set(id, group);
+  return group;
+}
+
+function chapterOptions(id, depth = 0) {
+  return (children.get(id) || []).flatMap(category => [
+    new Option('› '.repeat(depth) + category.title, category.id),
+    ...chapterOptions(category.id, depth + 1),
+  ]);
+}
+
+function updateChapters() {
+  const chapters = topic.value ? chapterOptions(Number(topic.value)) : [];
+  chapter.replaceChildren(new Option('Sva poglavlja', ''), ...chapters);
+  chapter.disabled = !chapters.length;
+}
+
+function fold(value) {
+  return value.toLowerCase().replaceAll('đ', 'd').normalize('NFD').replace(/\p{M}/gu, '');
+}
+
+function text(parent, tag, value) {
+  const item = document.createElement(tag);
+  item.textContent = value;
+  parent.append(item);
+  return item;
+}
+
+function field(parent, label, value, arabic = false) {
+  if (!value) return;
+  text(parent, 'h3', label);
+  const item = text(parent, 'p', value);
+  if (arabic) {
+    item.lang = 'ar';
+    item.dir = 'rtl';
+  }
+}
+
+function render() {
+  article.replaceChildren();
+  previous.disabled = selected <= 0 || !matches.length;
+  next.disabled = selected >= matches.length - 1;
+  if (!matches.length) {
+    status.textContent = 'Nema rezultata.';
+    return;
+  }
+  choices.selectedIndex = selected;
+  const { row } = matches[selected];
+  number.value = row.id;
+  status.textContent = (selected + 1).toLocaleString('bs') + ' od ' + matches.length.toLocaleString('bs') +
+    ' · Broj zapisa ' + row.id;
+  text(article, 'h2', row.title);
+  field(article, 'Bosanski prijevod', row.hadith_text);
+  field(article, 'Objašnjenje', row.explanation);
+  field(article, 'Pouke', row.benefits);
+  field(article, 'Ocjena predaje', row.grade);
+  field(article, 'Izvor predaje', row.takhrij);
+  const original = document.createElement('details');
+  text(original, 'summary', 'Arapski tekst i objašnjenje');
+  field(original, 'Naslov', row.title_ar, true);
+  field(original, 'Tekst hadisa', row.hadith_text_ar, true);
+  field(original, 'Objašnjenje', row.explanation_ar, true);
+  field(original, 'Pouke', row.benefits_ar, true);
+  field(original, 'Ocjena predaje', row.grade_ar, true);
+  field(original, 'Izvor predaje', row.takhrij_ar, true);
+  article.append(original);
+}
+
+function filter() {
+  const query = fold(search.value.trim());
+  const words = query.split(/\s+/).filter(Boolean);
+  const category = chapter.value || topic.value;
+  const group = category ? descendants(Number(category)) : null;
+  matches = entries.filter(({ row, index }) =>
+    (!group || row.categoryIds.some(id => group.has(id))) &&
+    words.every(word => index.includes(word)));
+  choices.replaceChildren(...matches.map(({ row }) => new Option(row.id + ' · ' + row.title, row.id)));
+  choices.disabled = !matches.length;
+  selected = 0;
+  render();
+}
+
+async function load() {
+  try {
+    const { data: catalog, source } = await window.RomanoData.catalog();
+    const entry = catalog.books.find(book => book.path === hubPath && book.kind === 'page-content');
+    if (!entry) throw new Error('Enciklopedija nije u katalogu.');
+    const { datasets: data } = await window.RomanoData.book(entry, source);
+    if (!Array.isArray(data.entries) || !data.entries.length || !Array.isArray(data.categories))
+      throw new Error('Nedostaju zapisi ili teme.');
+    for (const category of data.categories) {
+      const siblings = children.get(category.parentId) || [];
+      siblings.push(category);
+      children.set(category.parentId, siblings);
+    }
+    topic.replaceChildren(new Option('Sve teme', ''),
+      ...(children.get(0) || []).map(category => new Option(category.title, category.id)));
+    topic.disabled = false;
+    updateChapters();
+    entries = data.entries.map(row => ({
+      row,
+      index: fold([row.title, row.hadith_text, row.explanation, row.benefits, row.takhrij].join(' ')),
+    }));
+    search.disabled = false;
+    number.disabled = false;
+    filter();
+  } catch {
+    status.textContent = 'Enciklopedija trenutno nije dostupna iz Romano Islam Huba.';
+  }
+}
+
+choices.addEventListener('change', () => { selected = choices.selectedIndex; render(); });
+topic.addEventListener('change', () => { updateChapters(); filter(); });
+chapter.addEventListener('change', filter);
+search.addEventListener('input', filter);
+function jumpToNumber() {
+  const id = number.value;
+  if (!id) return;
+  const index = matches.findIndex(({ row }) => row.id === id);
+  if (index < 0) {
+    status.textContent = 'Taj broj nije u trenutnom izboru.';
+    return;
+  }
+  selected = index;
+  render();
+}
+number.addEventListener('change', jumpToNumber);
+number.addEventListener('keydown', event => { if (event.key === 'Enter') jumpToNumber(); });
+function resize(offset) {
+  fontSize = Math.max(14, Math.min(40, fontSize + offset));
+  article.style.setProperty('--enc-font', fontSize + 'px');
+}
+document.querySelector('#enc-larger').addEventListener('click', () => resize(2));
+document.querySelector('#enc-smaller').addEventListener('click', () => resize(-2));
+previous.addEventListener('click', () => { if (selected > 0) { selected--; render(); } });
+next.addEventListener('click', () => { if (selected < matches.length - 1) { selected++; render(); } });
+window.addEventListener('DOMContentLoaded', load);
+</script>
+</body>
+</html>
