@@ -4,7 +4,7 @@
   "section": "zajednicko",
   "title": "Navigacija ROMANO ISLAM",
   "kind": "page-content",
-  "updatedAt": "2026-11-20",
+  "updatedAt": "2026-11-30",
   "texts": {},
   "datasets": {
     "stavke": [
@@ -79,6 +79,12 @@
         "icon": "▤",
         "appHref": "#hadis",
         "webHref": "hadisja.html"
+      },
+      {
+        "label": "Enciklopedia Hadisja",
+        "icon": "▤",
+        "appHref": "enciklopedia.html",
+        "webHref": "enciklopedia.html"
       },
       {
         "label": "Ehli Bejt",
