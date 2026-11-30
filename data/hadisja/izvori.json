@@ -1,0 +1,171 @@
+{
+  "source": "https://github.com/fawazahmed0/hadith-api",
+  "revision": "df57907be35291c91ad6a6691180e22ca9920784",
+  "repositoryLicense": "Unlicense",
+  "note": "Nazivi prevodilaca navedeni su kako ih vodi izvorni katalog. Prava na pojedinačne prijevode nisu nezavisno potvrđena.",
+  "editions": [
+    {
+      "id": "ara-bukhari",
+      "file": "ara-bukhari.min.json",
+      "source": "https://raw.githubusercontent.com/fawazahmed0/hadith-api/df57907be35291c91ad6a6691180e22ca9920784/editions/ara-bukhari.min.json",
+      "translator": "Unknown",
+      "sourceNotes": "",
+      "records": 7589,
+      "sha256": "f887d8724f75fb6e1d5d29342a173af5346ad9b933173c85e6e3cb570063ea33"
+    },
+    {
+      "id": "eng-bukhari",
+      "file": "eng-bukhari.min.json",
+      "source": "https://raw.githubusercontent.com/fawazahmed0/hadith-api/df57907be35291c91ad6a6691180e22ca9920784/editions/eng-bukhari.min.json",
+      "translator": "Muhsin Khan",
+      "sourceNotes": "",
+      "records": 7589,
+      "sha256": "60f8dfcf2cb8bcd2c8e281be68d912ee153e0fc4d02ad317d33c532d3814a04f"
+    },
+    {
+      "id": "tur-bukhari",
+      "file": "tur-bukhari.min.json",
+      "source": "https://raw.githubusercontent.com/fawazahmed0/hadith-api/df57907be35291c91ad6a6691180e22ca9920784/editions/tur-bukhari.min.json",
+      "translator": "Unknown",
+      "sourceNotes": "",
+      "records": 7589,
+      "sha256": "67ae849dda0e077169fa1f8bbdb407fcb1be680ab13cd9717b2aac0bb818fe48"
+    },
+    {
+      "id": "ara-muslim",
+      "file": "ara-muslim.min.json",
+      "source": "https://raw.githubusercontent.com/fawazahmed0/hadith-api/df57907be35291c91ad6a6691180e22ca9920784/editions/ara-muslim.min.json",
+      "translator": "Unknown",
+      "sourceNotes": "",
+      "records": 7563,
+      "sha256": "2cb296f3455ff8a3da9f6a0ca3de75da675788b2fb446ad316df297838e48217"
+    },
+    {
+      "id": "eng-muslim",
+      "file": "eng-muslim.min.json",
+      "source": "https://raw.githubusercontent.com/fawazahmed0/hadith-api/df57907be35291c91ad6a6691180e22ca9920784/editions/eng-muslim.min.json",
+      "translator": "Abdul Hamid Siddiqui",
+      "sourceNotes": "",
+      "records": 7563,
+      "sha256": "b5a04a66206b2cfaab18e2439ed2efeb824c6e179627e36a883dc060c03d4960"
+    },
+    {
+      "id": "tur-muslim",
+      "file": "tur-muslim.min.json",
+      "source": "https://raw.githubusercontent.com/fawazahmed0/hadith-api/df57907be35291c91ad6a6691180e22ca9920784/editions/tur-muslim.min.json",
+      "translator": "Unknown",
+      "sourceNotes": "",
+      "records": 7563,
+      "sha256": "8e86dc8293c9ba8f397b8a51c4a6a2229cbe7683ae51b87ab194e681543fb929"
+    },
+    {
+      "id": "ara-abudawud",
+      "file": "ara-abudawud.min.json",
+      "source": "https://raw.githubusercontent.com/fawazahmed0/hadith-api/df57907be35291c91ad6a6691180e22ca9920784/editions/ara-abudawud.min.json",
+      "translator": "Unknown",
+      "sourceNotes": "",
+      "records": 5274,
+      "sha256": "30dd3792ea65abe7fd0be8d568809d4eac04e38cbbd588b9c6055218fe43675f"
+    },
+    {
+      "id": "eng-abudawud",
+      "file": "eng-abudawud.min.json",
+      "source": "https://raw.githubusercontent.com/fawazahmed0/hadith-api/df57907be35291c91ad6a6691180e22ca9920784/editions/eng-abudawud.min.json",
+      "translator": "Unknown",
+      "sourceNotes": "",
+      "records": 5274,
+      "sha256": "81f711c6240f517b3fce6f97ecb019c1831775297e25f1797e5785c11f61c6d8"
+    },
+    {
+      "id": "tur-abudawud",
+      "file": "tur-abudawud.min.json",
+      "source": "https://raw.githubusercontent.com/fawazahmed0/hadith-api/df57907be35291c91ad6a6691180e22ca9920784/editions/tur-abudawud.min.json",
+      "translator": "Unknown",
+      "sourceNotes": "",
+      "records": 5274,
+      "sha256": "bc634f594a5b53edb513e1d242195fc53f391547a3bf8c74f17165c3bd986bfc"
+    },
+    {
+      "id": "ara-tirmidhi",
+      "file": "ara-tirmidhi.min.json",
+      "source": "https://raw.githubusercontent.com/fawazahmed0/hadith-api/df57907be35291c91ad6a6691180e22ca9920784/editions/ara-tirmidhi.min.json",
+      "translator": "Unknown",
+      "sourceNotes": "",
+      "records": 3998,
+      "sha256": "22b7ffbbca9beb5d4f108cc0389a3cd16917876b3ceb32993c46e1554afd871b"
+    },
+    {
+      "id": "eng-tirmidhi",
+      "file": "eng-tirmidhi.min.json",
+      "source": "https://raw.githubusercontent.com/fawazahmed0/hadith-api/df57907be35291c91ad6a6691180e22ca9920784/editions/eng-tirmidhi.min.json",
+      "translator": "Unknown",
+      "sourceNotes": "",
+      "records": 3998,
+      "sha256": "cf16ae15f7f6f23faab1c348d3962b49ac96e0e25cac7930b3725773bb6887f3"
+    },
+    {
+      "id": "tur-tirmidhi",
+      "file": "tur-tirmidhi.min.json",
+      "source": "https://raw.githubusercontent.com/fawazahmed0/hadith-api/df57907be35291c91ad6a6691180e22ca9920784/editions/tur-tirmidhi.min.json",
+      "translator": "Unknown",
+      "sourceNotes": "",
+      "records": 3998,
+      "sha256": "a0cb4e0f1a00db2e1db2907f80f1436bc1777f5978a4532113db5e33c33bd751"
+    },
+    {
+      "id": "ara-ibnmajah",
+      "file": "ara-ibnmajah.min.json",
+      "source": "https://raw.githubusercontent.com/fawazahmed0/hadith-api/df57907be35291c91ad6a6691180e22ca9920784/editions/ara-ibnmajah.min.json",
+      "translator": "Unknown",
+      "sourceNotes": "",
+      "records": 4343,
+      "sha256": "495fcccdea5f2d157794d2b1bd1eaa0e0a5ff5aeb6be2d7817de8f25e3b3349c"
+    },
+    {
+      "id": "eng-ibnmajah",
+      "file": "eng-ibnmajah.min.json",
+      "source": "https://raw.githubusercontent.com/fawazahmed0/hadith-api/df57907be35291c91ad6a6691180e22ca9920784/editions/eng-ibnmajah.min.json",
+      "translator": "Unknown",
+      "sourceNotes": "",
+      "records": 4343,
+      "sha256": "c6966c9a02460817fec348945407b8407fcb9f0b0425022ce625792d0c22078b"
+    },
+    {
+      "id": "tur-ibnmajah",
+      "file": "tur-ibnmajah.min.json",
+      "source": "https://raw.githubusercontent.com/fawazahmed0/hadith-api/df57907be35291c91ad6a6691180e22ca9920784/editions/tur-ibnmajah.min.json",
+      "translator": "Unknown",
+      "sourceNotes": "",
+      "records": 4343,
+      "sha256": "0662de2f05a6c460e52b908064f495184de022d4168de6ff20d618945228918f"
+    },
+    {
+      "id": "ara-nawawi",
+      "file": "ara-nawawi.min.json",
+      "source": "https://raw.githubusercontent.com/fawazahmed0/hadith-api/df57907be35291c91ad6a6691180e22ca9920784/editions/ara-nawawi.min.json",
+      "translator": "Imam Nawawi",
+      "sourceNotes": "",
+      "records": 42,
+      "sha256": "862c35fbc6af4bc8c1e50e776d37b67a7f6720ee540b30d2747987ec22047b6b"
+    },
+    {
+      "id": "eng-nawawi",
+      "file": "eng-nawawi.min.json",
+      "source": "https://raw.githubusercontent.com/fawazahmed0/hadith-api/df57907be35291c91ad6a6691180e22ca9920784/editions/eng-nawawi.min.json",
+      "translator": "Imam Nawawi",
+      "sourceNotes": "",
+      "records": 42,
+      "sha256": "87049af0928f58acb14bf7a3187adaee93422c97b9fad306834ade2c0f5c40ce"
+    },
+    {
+      "id": "tur-nawawi",
+      "file": "tur-nawawi.min.json",
+      "source": "https://raw.githubusercontent.com/fawazahmed0/hadith-api/df57907be35291c91ad6a6691180e22ca9920784/editions/tur-nawawi.min.json",
+      "translator": "Imam Nawawi",
+      "sourceNotes": "",
+      "records": 42,
+      "sha256": "26cd89fd1502b23764b44f5412906ea08c468f112058052326ee17b8fdf34c41"
+    }
+  ],
+  "unavailable": []
+}
