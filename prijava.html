@@ -48,7 +48,9 @@ const $ = id => document.getElementById(id);
 if (location.hostname === 'app.romano-islam.de') {
   const address = $('account-site');
   const link = document.createElement('a');
-  link.href = 'https://www.romano-islam.de/prijava.html';
+  const webLogin = new URL('https://www.romano-islam.de/prijava.html');
+  if (new URLSearchParams(location.search).get('egani') === 'checkout') webLogin.searchParams.set('egani', 'checkout');
+  link.href = webLogin.href;
   link.textContent = address.textContent;
   address.replaceChildren(link);
 }
@@ -57,6 +59,13 @@ let user = null;
 let busy = true;
 const vipCheckout = new URLSearchParams(location.search).get('vip') === 'checkout';
 function continueVipCheckout() {
+  if (user && !user.is_anonymous && new URLSearchParams(location.search).get('egani') === 'checkout') {
+    const returnPage = new URL('taberi/historija.html', location.href);
+    returnPage.search = new URLSearchParams({section: 'historia', book: 'el-egani-tom-1', page: '21', egani_checkout: '1'});
+    returnPage.hash = 'historija';
+    location.replace(returnPage.href);
+    return;
+  }
   if (!user || !vipCheckout) return;
   const returnPage = new URL('hadisja.html', location.href);
   returnPage.searchParams.set('vip', 'checkout');
