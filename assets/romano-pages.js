@@ -67,7 +67,7 @@ const documents=new Map(),originals=new WeakMap(),touched=new Set(),frames=new W
 const css='.ri-reader-font-controls{flex:none;position:sticky;top:0;z-index:3;display:flex;justify-content:center;gap:8px;align-items:center;padding:10px;background:#112f22;border-bottom:1px solid #b9954d}.ri-reader-font-controls button{min-width:48px;min-height:44px;background:#24452e;border:1px solid #b9954d;border-radius:8px;color:#ead097;font-size:20px}.ri-reader-font-controls output{min-width:55px;text-align:center;font-size:16px}';
 function roots(doc){
  const all=[...doc.querySelectorAll('.page')].filter(el=>el.id!=='listen');
- if(all.length)return all.concat([...doc.querySelectorAll('.ri-fatiha-modal,#ri-flight-box,dialog')]);
+ if(all.length)return all.filter(el=>!el.hasAttribute('data-ri-local-font-controls')).concat([...doc.querySelectorAll('.ri-fatiha-modal,#ri-flight-box,dialog')]);
  const main=doc.querySelector('main')||doc.getElementById('content')||doc.body;
  return main?[main]:[];
 }
