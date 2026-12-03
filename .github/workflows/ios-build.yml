@@ -1,0 +1,59 @@
+name: Romano Islam iOS
+
+on:
+  push:
+    branches:
+      - ios-testflight
+    paths:
+      - .github/ios/**
+      - .github/workflows/ios-build.yml
+  workflow_dispatch:
+    inputs:
+      upload_testflight:
+        description: Upload signed build to App Store Connect
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: macos-26
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: .github/ios
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Build for iPhone Simulator
+        run: |
+          xcodebuild -version
+          xcodebuild -project RomanoIslam.xcodeproj -scheme RomanoIslam \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO build
+
+  testflight:
+    if: github.event_name == 'workflow_dispatch' && inputs.upload_testflight == true
+    needs: verify
+    runs-on: macos-26
+    timeout-minutes: 25
+    environment: ios-testflight
+    defaults:
+      run:
+        working-directory: .github/ios
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Sign and upload the build
+        env:
+          IOS_DISTRIBUTION_P12: ${{ secrets.IOS_DISTRIBUTION_P12 }}
+          IOS_DISTRIBUTION_PASSWORD: ${{ secrets.IOS_DISTRIBUTION_PASSWORD }}
+          IOS_PROVISIONING_PROFILE: ${{ secrets.IOS_PROVISIONING_PROFILE }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+        run: bash upload-testflight.sh

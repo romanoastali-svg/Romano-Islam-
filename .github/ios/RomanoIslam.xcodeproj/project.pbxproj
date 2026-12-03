@@ -1,0 +1,130 @@
+// !$*UTF8*$!
+{
+    archiveVersion = 1;
+    classes = {};
+    objectVersion = 56;
+    objects = {
+        A00000000000000000000001 = {
+            isa = PBXProject;
+            attributes = { LastUpgradeCheck = 2600; };
+            buildConfigurationList = A00000000000000000000006;
+            compatibilityVersion = "Xcode 14.0";
+            developmentRegion = en;
+            knownRegions = (en, Base);
+            mainGroup = A00000000000000000000003;
+            productRefGroup = A00000000000000000000005;
+            projectDirPath = "";
+            projectRoot = "";
+            targets = (A00000000000000000000002);
+        };
+        A00000000000000000000002 = {
+            isa = PBXNativeTarget;
+            name = RomanoIslam;
+            productName = RomanoIslam;
+            productReference = A00000000000000000000010;
+            productType = "com.apple.product-type.application";
+            buildConfigurationList = A00000000000000000000007;
+            buildPhases = (A00000000000000000000008, A00000000000000000000009, A0000000000000000000000A);
+            buildRules = ();
+            dependencies = ();
+        };
+        A00000000000000000000003 = {
+            isa = PBXGroup;
+            children = (A00000000000000000000004, A00000000000000000000005, A00000000000000000000024);
+            sourceTree = "<group>";
+        };
+        A00000000000000000000004 = {
+            isa = PBXGroup;
+            path = RomanoIslam;
+            children = (A00000000000000000000011, A00000000000000000000012, A00000000000000000000013,
+                        A00000000000000000000014, A00000000000000000000015);
+            sourceTree = "<group>";
+        };
+        A00000000000000000000005 = {
+            isa = PBXGroup;
+            name = Products;
+            children = (A00000000000000000000010);
+            sourceTree = "<group>";
+        };
+        A00000000000000000000006 = {
+            isa = XCConfigurationList;
+            buildConfigurations = (A00000000000000000000020, A00000000000000000000021);
+            defaultConfigurationIsVisible = 0;
+            defaultConfigurationName = Release;
+        };
+        A00000000000000000000007 = {
+            isa = XCConfigurationList;
+            buildConfigurations = (A00000000000000000000022, A00000000000000000000023);
+            defaultConfigurationIsVisible = 0;
+            defaultConfigurationName = Release;
+        };
+        A00000000000000000000008 = {
+            isa = PBXSourcesBuildPhase;
+            buildActionMask = 2147483647;
+            files = (A00000000000000000000016, A00000000000000000000017);
+            runOnlyForDeploymentPostprocessing = 0;
+        };
+        A00000000000000000000009 = {
+            isa = PBXFrameworksBuildPhase;
+            buildActionMask = 2147483647;
+            files = ();
+            runOnlyForDeploymentPostprocessing = 0;
+        };
+        A0000000000000000000000A = {
+            isa = PBXResourcesBuildPhase;
+            buildActionMask = 2147483647;
+            files = (A00000000000000000000018, A00000000000000000000019);
+            runOnlyForDeploymentPostprocessing = 0;
+        };
+        A00000000000000000000010 = { isa = PBXFileReference; explicitFileType = wrapper.application; path = RomanoIslam.app; sourceTree = BUILT_PRODUCTS_DIR; };
+        A00000000000000000000011 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+        A00000000000000000000012 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReaderController.swift; sourceTree = "<group>"; };
+        A00000000000000000000013 = { isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+        A00000000000000000000014 = { isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+        A00000000000000000000015 = { isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+        A00000000000000000000016 = { isa = PBXBuildFile; fileRef = A00000000000000000000011; };
+        A00000000000000000000017 = { isa = PBXBuildFile; fileRef = A00000000000000000000012; };
+        A00000000000000000000018 = { isa = PBXBuildFile; fileRef = A00000000000000000000013; };
+        A00000000000000000000019 = { isa = PBXBuildFile; fileRef = A00000000000000000000014; };
+        A00000000000000000000020 = {
+            isa = XCBuildConfiguration;
+            name = Debug;
+            buildSettings = {
+                IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+                SDKROOT = iphoneos;
+                SWIFT_VERSION = 5.0;
+                SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+            };
+        };
+        A00000000000000000000021 = {
+            isa = XCBuildConfiguration;
+            name = Release;
+            buildSettings = {
+                IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+                SDKROOT = iphoneos;
+                SWIFT_VERSION = 5.0;
+                SWIFT_COMPILATION_MODE = wholemodule;
+                DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+            };
+        };
+        A00000000000000000000022 = {
+            isa = XCBuildConfiguration;
+            name = Debug;
+            baseConfigurationReference = A00000000000000000000024;
+            buildSettings = {};
+        };
+        A00000000000000000000023 = {
+            isa = XCBuildConfiguration;
+            name = Release;
+            baseConfigurationReference = A00000000000000000000024;
+            buildSettings = {};
+        };
+        A00000000000000000000024 = {
+            isa = PBXFileReference;
+            lastKnownFileType = text.xcconfig;
+            path = RomanoIslam.xcconfig;
+            sourceTree = SOURCE_ROOT;
+        };
+    };
+    rootObject = A00000000000000000000001;
+}
