@@ -140,6 +140,9 @@ def publish_home(root, catalog):
     if font:
         css = f'<link rel="stylesheet" href="{escape(font[1])}" media="print" onload="this.media=\'all\'">'
         html = html.replace(font[0], "", 1).replace("</head>", css + "</head>", 1)
+    # The static home bypasses romano-pages.js, which loads the theme on the other pages.
+    design = '<link rel="stylesheet" href="assets/romano-design.css">'
+    html = html.replace("</head>", design + "</head>", 1)
     path.write_text(html, encoding="utf-8")
 
 
