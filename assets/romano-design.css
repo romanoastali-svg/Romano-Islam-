@@ -1,0 +1,168 @@
+/* Approved presentation for the shared web, iOS and Android reader. */
+:root {
+  --bg: #032319;
+  --page: #072c20;
+  --gold: #f3d37d;
+  --ink: #fff3d4;
+  --ri-serif: Georgia, "Times New Roman", serif;
+  --ri-floral-divider: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20260%2030%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23fff3ba%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23c88a29%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cg%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%221.35%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M112%2015c5-7%2010-10%2018%200-8%2010-13%207-18%200Zm36%200c-5-7-10-10-18%200%208%2010%2013%207%2018%200Zm-18-13c-9%209-7%2013%200%2013%207%200%209-4%200-13Zm0%2026c-9-9-7-13%200-13%207%200%209%204%200%2013Z%22%2F%3E%3Cpath%20d%3D%22M130%2015c-2-8-7-10-12-8%200%205%204%208%2012%208%208%200%2012-3%2012-8-5-2-10%200-12%208Zm0%200c-2%208-7%2010-12%208%200-5%204-8%2012-8%208%200%2012%203%2012%208-5%202-10%200-12-8Z%22%2F%3E%3Cpath%20d%3D%22m108%2015%203-3%203%203-3%203Zm38%200%203-3%203%203-3%203Z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+}
+
+html, body { background-color: var(--bg); }
+.home {
+  background: radial-gradient(ellipse at 50% 16%, #113e2b 0, #072c20 38%, #032319 80%);
+}
+#romane { background: linear-gradient(180deg, #072c20, #032319 50%, #031e16); }
+.page :is(.reader-strip, .reader-controls, .reader-footer) { background-color: #04251b; }
+#mainMenu.ri-unified-menu,
+#portalDrawer { background: linear-gradient(160deg, #0c3627, #031d15 80%) !important; }
+#mainMenu .ri-menu-link,
+#portalDrawer .portal-drawer-link {
+  border-color: #b6a66b99 !important;
+  background: linear-gradient(105deg, #164334a0, #092b1ee8) !important;
+  color: #fff3d4 !important;
+}
+#mainMenu .ri-menu-link[aria-current="page"],
+#portalDrawer .portal-drawer-link[aria-current="page"] { border-color: #f3d37d !important; }
+#mainMenu :is(.ri-menu-icon, .ri-menu-link b),
+#portalDrawer :is(.menu-ico, .menu-next) { color: #f3cb67 !important; }
+#mainMenu .ri-menu-link > span:nth-child(2),
+#portalDrawer .portal-drawer-link > span:nth-child(2),
+#home :is(.hero p, .home-introduction),
+.verse-content :is(.romane-text, .mlivo-text, .translation) {
+  font-family: var(--ri-serif);
+}
+
+:is(.page-heading, .hero h1, .surah-title > p, h1) {
+  color: #f3d37d;
+  font-family: var(--ri-serif);
+}
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  :is(.page-heading, .hero h1, .surah-title > p, h1) {
+    background-image: linear-gradient(#fff4c4 10%, #f6d47f 48%, #ca8625 88%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 1px 1px #0009);
+  }
+}
+.surah-title > p {
+  font: 700 clamp(20px, 5.2vw, 29px)/1.2 var(--ri-serif) !important;
+}
+#romaneCounter {
+  color: #fff3dc;
+  -webkit-text-fill-color: #fff3dc;
+}
+.verse rt { color: #f1c864 !important; }
+
+/* Decoration sits at the existing end-of-verse rule, with no extra row. */
+.verse:has(> .verse-content) {
+  position: relative;
+  border-bottom-color: transparent !important;
+  overflow: visible;
+}
+.verse:has(> .verse-content)::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset-inline: 0;
+  bottom: -1px;
+  height: 24px;
+  transform: translateY(50%);
+  pointer-events: none;
+  background:
+    var(--ri-floral-divider) center / 216px 24px no-repeat,
+    linear-gradient(to right,
+      #d8b15f 0 calc(50% - 19px), transparent calc(50% - 19px) calc(50% + 19px),
+      #d8b15f calc(50% + 19px) 100%) center / 100% 1px no-repeat;
+}
+
+#mainMenu [data-ri-menu-route="ri-flight"] > .ri-menu-icon,
+#portalDrawer a[href$="/readers/offline.html"] > .menu-ico {
+  --ri-menu-art: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23f3cb67%22%20stroke-width%3D%221.75%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M22%2012c0-.7-.5-1.1-1.7-1.2l-5.8-.5-5.9-7.5H6.5l3.6%207.8-4.9.4-2.1-2.7H1.5l1.5%203.8-1.5%203.8h1.6l2.1-2.7%204.9.4-3.6%207.8h2.1l5.9-7.5%205.8-.5c1.2-.1%201.7-.5%201.7-1.4Z%22%20fill%3D%22%23f3cb67%22%20stroke%3D%22none%22%2F%3E%3C%2Fsvg%3E");
+}
+
+#mainMenu [data-ri-menu-route="bookmarks"] > .ri-menu-icon,
+#portalDrawer a[href$="/readers/pamtime.html"] > .menu-ico {
+  --ri-menu-art: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23f3cb67%22%20stroke-width%3D%221.75%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m12%203%209%209-9%209-9-9z%22%2F%3E%3C%2Fsvg%3E");
+}
+
+#mainMenu [data-ri-menu-route="amendar"] > .ri-menu-icon,
+#portalDrawer a[href$="/amendar.html"] > .menu-ico {
+  --ri-menu-art: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23f3cb67%22%20stroke-width%3D%221.75%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%225%22%2F%3E%3C%2Fsvg%3E");
+}
+
+#mainMenu [data-ri-menu-route="tefsir"] > .ri-menu-icon,
+#portalDrawer a[href$="/tefsirja.html"] > .menu-ico {
+  --ri-menu-art: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23f3cb67%22%20stroke-width%3D%221.75%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%205C9%203%205.5%202.6%202%203.5v15.3c3.5-.9%207-.5%2010%201.5%203-2%206.5-2.4%2010-1.5V3.5c-3.5-.9-7-.5-10%201.5Zm0%200v15.3%22%2F%3E%3C%2Fsvg%3E");
+}
+
+#mainMenu [data-ri-menu-route="hadis"] > .ri-menu-icon,
+#portalDrawer a[href$="/hadisja.html"] > .menu-ico {
+  --ri-menu-art: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23f3cb67%22%20stroke-width%3D%221.75%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m2%208%2010-5%2010%205H2Zm2%2013h16M3%2019h18M6%209v9m4-9v9m4-9v9m4-9v9%22%2F%3E%3C%2Fsvg%3E");
+}
+
+#mainMenu [data-ri-menu-route="ehlibejt"] > .ri-menu-icon,
+#portalDrawer a[href$="/ehli_bejt.html"] > .menu-ico {
+  --ri-menu-art: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23f3cb67%22%20stroke-width%3D%221.75%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M2%2021V10l3-3%203%203v11m8%200V10l3-3%203%203v11M8%2021v-6a4%204%200%200%201%208%200v6M2%2021h20M12%208V5m1.9-2.4a2%202%200%200%201-2.8-1.2%22%2F%3E%3C%2Fsvg%3E");
+}
+
+#mainMenu [data-ri-menu-route="historija"] > .ri-menu-icon,
+#portalDrawer a[href$="/taberi/historija.html"] > .menu-ico {
+  --ri-menu-art: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23f3cb67%22%20stroke-width%3D%221.75%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%202h14M5%2022h14M7%202v3c0%203%202%205%205%207%203-2%205-4%205-7V2M7%2022v-3c0-3%202-5%205-7%203%202%205%204%205%207v3%22%2F%3E%3C%2Fsvg%3E");
+}
+
+#mainMenu [data-ri-menu-route="eknjige"] > .ri-menu-icon,
+#portalDrawer a[href$="/e_knjige.html"] > .menu-ico {
+  --ri-menu-art: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23f3cb67%22%20stroke-width%3D%221.75%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%205h16v14H4zM7%208h10M7%2012h10M7%2016h10%22%2F%3E%3C%2Fsvg%3E");
+}
+
+#mainMenu [data-ri-menu-route="settings"] > .ri-menu-icon,
+#portalDrawer a[href$="/steluibe.html"] > .menu-ico {
+  --ri-menu-art: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23f3cb67%22%20stroke-width%3D%221.75%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9.8%202h4.4l.6%202.6%201.6.7%202.4-1.4%203.1%203.1-1.4%202.4.7%201.6%202.6.6v3.2l-2.6.6-.7%201.6%201.4%202.4-3.1%203.1-2.4-1.4-1.6.7-.6%202.6H9.8l-.6-2.6-1.6-.7-2.4%201.4-3.1-3.1%201.4-2.4-.7-1.6-2.6-.6v-3.2l2.6-.6.7-1.6-1.4-2.4%203.1-3.1%202.4%201.4%201.6-.7z%22%20transform%3D%22translate%282%201.2%29%20scale%28.83%29%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%223%22%2F%3E%3C%2Fsvg%3E");
+}
+
+#mainMenu [data-ri-menu-route="romane"] > .ri-menu-icon,
+#portalDrawer a[href$="/readers/curani.html"] > .menu-ico {
+  --ri-menu-art: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23f3cb67%22%20stroke-width%3D%221.75%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%2014c-3-3-6-4-10-4V3c4%200%207%201%2010%204%203-3%206-4%2010-4v7c-4%200-7%201-10%204Z%20M12%207v7M3%2017l17%204M21%2017%204%2021%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E");
+}
+
+#mainMenu [data-ri-menu-route="listen"] > .ri-menu-icon,
+#portalDrawer a[href$="/readers/sun_curani.html"] > .menu-ico {
+  --ri-menu-art: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23f3cb67%22%20stroke-width%3D%221.75%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%209h4l5-4v14l-5-4H3z%22%20fill%3D%22%23f3cb67%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M16%208a6%206%200%200%201%200%208m3-11a10%2010%200%200%201%200%2014%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E");
+}
+
+#mainMenu a[href$="/enciklopedia.html"] > .ri-menu-icon {
+  --ri-menu-art: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23f3cb67%22%20stroke-width%3D%221.75%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m2%207%2010-5%2010%205-10%205-10-5zm0%205%2010%205%2010-5M2%2017l10%205%2010-5%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E");
+}
+
+#mainMenu [data-ri-menu-route="ri-flight"] > .ri-menu-icon,
+#portalDrawer a[href$="/readers/offline.html"] > .menu-ico,
+#mainMenu [data-ri-menu-route="bookmarks"] > .ri-menu-icon,
+#portalDrawer a[href$="/readers/pamtime.html"] > .menu-ico,
+#mainMenu [data-ri-menu-route="amendar"] > .ri-menu-icon,
+#portalDrawer a[href$="/amendar.html"] > .menu-ico,
+#mainMenu [data-ri-menu-route="tefsir"] > .ri-menu-icon,
+#portalDrawer a[href$="/tefsirja.html"] > .menu-ico,
+#mainMenu [data-ri-menu-route="hadis"] > .ri-menu-icon,
+#portalDrawer a[href$="/hadisja.html"] > .menu-ico,
+#mainMenu [data-ri-menu-route="ehlibejt"] > .ri-menu-icon,
+#portalDrawer a[href$="/ehli_bejt.html"] > .menu-ico,
+#mainMenu [data-ri-menu-route="historija"] > .ri-menu-icon,
+#portalDrawer a[href$="/taberi/historija.html"] > .menu-ico,
+#mainMenu [data-ri-menu-route="eknjige"] > .ri-menu-icon,
+#portalDrawer a[href$="/e_knjige.html"] > .menu-ico,
+#mainMenu [data-ri-menu-route="settings"] > .ri-menu-icon,
+#portalDrawer a[href$="/steluibe.html"] > .menu-ico,
+#mainMenu [data-ri-menu-route="romane"] > .ri-menu-icon,
+#portalDrawer a[href$="/readers/curani.html"] > .menu-ico,
+#mainMenu [data-ri-menu-route="listen"] > .ri-menu-icon,
+#portalDrawer a[href$="/readers/sun_curani.html"] > .menu-ico,
+#mainMenu a[href$="/enciklopedia.html"] > .ri-menu-icon {
+  display: inline-block;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  font-size: 0 !important;
+  background: var(--ri-menu-art) center / 28px 28px no-repeat;
+}

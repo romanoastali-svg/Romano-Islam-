@@ -2,6 +2,7 @@
   'use strict';
   const element = document.currentScript;
   const root = new URL('../', element.src);
+  const designLink = '<link rel="stylesheet" href="' + new URL('assets/romano-design.css', root).href + '">';
   const slots = /@@RI:([a-z0-9-]+\/[a-z0-9-]+):([tjqm]):([a-z0-9-]+)@@/g;
   const htmlEscapes = {'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'};
   const escapeText = value => value.replace(/[&<>"']/g, character => htmlEscapes[character]);
@@ -254,7 +255,8 @@ function riMountMenuAccount(accountUrl) {
       if (type === 't') return escapeText(value);
       return escapeJSON(type === 'q' ? JSON.stringify(value) : type === 'm' ? {...map.osnova, ...value} : value);
     });
-    return withMenuAccount(withFontControls(await renderMenu(html, snapshot)));
+    const styled = html.replace(/<\/head>/i, designLink + '</head>');
+    return withMenuAccount(withFontControls(await renderMenu(styled, snapshot)));
   }
 
   async function expand(source) {
