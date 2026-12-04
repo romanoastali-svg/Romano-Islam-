@@ -36,7 +36,7 @@ jobs:
             CODE_SIGNING_ALLOWED=NO build
 
   testflight:
-    if: github.event_name == 'workflow_dispatch' && inputs.upload_testflight == true
+    if: github.ref == 'refs/heads/ios-testflight' && ((github.event_name == 'workflow_dispatch' && inputs.upload_testflight == true) || (github.event_name == 'push' && github.event.head_commit.message == 'Posalji iOS u TestFlight'))
     needs: verify
     runs-on: macos-26
     timeout-minutes: 25
