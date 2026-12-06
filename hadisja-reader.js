@@ -6,6 +6,7 @@ const HUB_EDITIONS = 'https://app.romano-islam.de/data/hadisja/izdanja/';
 const BASE = location.hostname === 'appassets.androidplatform.net'
   ? new URL('data/hadisja/izdanja/', document.currentScript.src)
   : new URL(HUB_EDITIONS);
+const FREE_HADITHS = window.RomanoVipLibrary.previewPages;
 const BOOKS=readerContent["books"];
 const LANGS=readerContent["langs"];
 // Only temporary display limits while an Arabic edition index is loading; not asserted as source totals.
@@ -62,7 +63,7 @@ function updateChapters(){
  if(state.book==='nawawi'){
   for(let n=1;n<=42;n++){
    const opt=document.createElement('option');opt.value=String(n);
-   opt.textContent=({ara:'الحديث',tur:'Hadis',eng:'Hadith',bos:'Hadis'}[language])+' '+n+(n>10?' 🔒':'');
+   opt.textContent=({ara:'الحديث',tur:'Hadis',eng:'Hadith',bos:'Hadis'}[language])+' '+n+(n>FREE_HADITHS?' 🔒':'');
    select.appendChild(opt);
   }
   select.dir=language==='ara'?'rtl':'ltr';select.lang={ara:'ar',tur:'tr',eng:'en',bos:'bs'}[language];
@@ -219,7 +220,7 @@ function vipClient() {
    { auth: { detectSessionInUrl: false } }
   );
   client.auth.onAuthStateChange(event => {
-   if (event === 'SIGNED_OUT' && state.number > 10) {
+   if (event === 'SIGNED_OUT' && state.number > FREE_HADITHS) {
     ++renderVersion;
     content.hidden = true;
     $('hj-lock').hidden = false;
@@ -269,10 +270,12 @@ async function authorizeVip(book, number, lang, version) {
 async function render(){const version=++renderVersion;sync();const {book,number,lang}=state;
  langs.querySelectorAll('button').forEach(b=>b.classList.toggle('selected',b.dataset.lang===lang));
  credit.textContent='Autor: Huseini Halil Ibn Ramadan — Romano Islam';
+ unlock.hidden = true;
  let privateText = null;
- if (number > 10) {
+ if (number > FREE_HADITHS) {
   const access = await authorizeVip(book, number, lang, version);
-  if (version !== renderVersion || !access) return;
+  if (version !== renderVersion) return;
+  if (!access) { unlock.hidden = false; return; }
   privateText = access.text;
  }
 
@@ -314,106 +317,18 @@ sel.addEventListener('change',()=>{
 $('hj-back').addEventListener('click',()=>move(-1));$('hj-next').addEventListener('click',()=>move(1));
 const finder=$('hj-find-number');function findNumber(){jump(finder.value)}
 $('hj-find-button')?.addEventListener('click',findNumber);finder?.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();findNumber()}});
-const unlock = $('hj-unlock') || document.createElement('button');
+const unlock = window.RomanoVipLibrary.action('hj-lang');
 unlock.id = 'hj-unlock';
-unlock.type = 'button';
-unlock.classList.add('hj-lang');
-const romane = document.createElement('span');
-romane.lang = 'rom';
-romane.textContent = 'Otključin celo biblioteka';
-const bosanski = document.createElement('span');
-bosanski.lang = 'bs';
-bosanski.textContent = 'Otključaj kompletnu biblioteku';
-unlock.replaceChildren(romane, document.createElement('br'), bosanski);
-const bosanskiTab = langs.querySelector('[data-lang="bos"]');
-if (bosanskiTab) bosanskiTab.after(unlock);
-else langs.appendChild(unlock);
+for (const node of document.querySelectorAll('.hj-intro, #hj-lock > p:not(.hj-note)')) {
+  node.textContent = node.textContent.replace(/\b10\b/g, '20');
+}
+
+unlock.hidden = true;
+$('hj-unlock')?.remove();
+$('hj-lock').append(unlock);
 $('hj-code-input')?.closest('.hj-code')?.remove();
 $('hj-lock')?.querySelector('.hj-note')?.remove();
 
-const checkoutStatus = document.createElement('p');
-checkoutStatus.className = 'hj-status';
-checkoutStatus.setAttribute('role', 'status');
-checkoutStatus.hidden = true;
-langs.after(checkoutStatus);
-
-function checkoutMessage(text) {
- checkoutStatus.textContent = text;
- checkoutStatus.hidden = !text;
-}
-
-async function hasLibraryAccess(client) {
- const { error } = await client.rpc('romano_hadisja_vip', {
-  p_book: 'bukhari', p_number: 11, p_lang: 'ara',
- });
- if (error && error.code !== '42501') throw error;
- return !error;
-}
-
-async function openLibraryCheckout() {
- if (unlock.disabled) return;
- unlock.disabled = true;
- checkoutMessage('Provjeravam prijavu…');
- try {
-  const client = await vipClient();
-  const { data, error } = await client.auth.getSession();
-  if (error) throw error;
-  if (!data.session || data.session.user.is_anonymous) {
-   checkoutMessage('Prijavi se za nastavak na uplatu.');
-   const login = new URL('prijava.html', location.href);
-   login.searchParams.set('vip', 'checkout');
-   location.assign(login.href);
-   return;
-  }
-  if (await hasLibraryAccess(client)) {
-   checkoutMessage('VIP pristup je aktivan.');
-   jump(Math.max(11, state.number));
-   return;
-  }
-
-  checkoutMessage('Otvaram Stripe testnu uplatu…');
-  const response = await fetch(
-   'https://tvrssnhqmcthptusyynk.supabase.co/functions/v1/romano-stripe-test-checkout',
-   { method: 'POST', headers: { Authorization: 'Bearer ' + data.session.access_token } },
-  );
-  const result = await response.json();
-  if (!response.ok) {
-   checkoutMessage(response.status === 403
-    ? 'Testna uplata je dostupna samo probnom računu.'
-    : 'Stripe uplata se trenutno ne može otvoriti. Pokušaj ponovo.');
-   return;
-  }
-  if (typeof result.url !== 'string' || new URL(result.url).origin !== 'https://checkout.stripe.com') {
-   throw new Error('Invalid Checkout URL');
-  }
-  location.assign(result.url);
- } catch {
-  checkoutMessage('Trenutno ne mogu provjeriti pristup ili otvoriti uplatu. Pokušaj ponovo.');
- } finally {
-  unlock.disabled = false;
- }
-}
-unlock.addEventListener('click', openLibraryCheckout);
-
-async function checkPaymentReturn() {
- checkoutMessage('Provjeravam potvrdu testne uplate…');
- try {
-  const client = await vipClient();
-  const { data, error } = await client.auth.getSession();
-  if (error || !data.session || data.session.user.is_anonymous) throw new Error('Missing session');
-  for (let attempt = 0; attempt < 5; attempt++) {
-   if (await hasLibraryAccess(client)) {
-    checkoutMessage('VIP pristup je aktivan.');
-    if (state.number <= 10) jump(11);
-    return;
-   }
-   if (attempt < 4) await new Promise(resolve => setTimeout(resolve, 2000));
-  }
-  checkoutMessage('VIP još nije aktivan. Prije ponovne uplate provjeri prethodnu uplatu.');
- } catch {
-  checkoutMessage('Potvrda VIP pristupa trenutno nije dostupna.');
- }
-}
 initInput();
 
 // Tekstualna pretraga samo unutar izabrane zbirke i jezika.
@@ -467,17 +382,17 @@ function showSearchResults(){
  for(const row of matches.slice(0,displayCount)){
   const button=document.createElement('button');button.type='button';button.className='hj-word-result';
   const head=document.createElement('strong');
-  head.textContent='Hadis '+row.hadithnumber+(row.hadithnumber>10?' 🔒':'');
+  head.textContent='Hadis '+row.hadithnumber+(row.hadithnumber>FREE_HADITHS?' 🔒':'');
   button.appendChild(head);
   // Do not expose text of locked hadiths in the freemium interface.
-  if(row.hadithnumber<=10){
+  if(row.hadithnumber<=FREE_HADITHS){
     const excerpt=document.createElement('small');
     excerpt.textContent=row.text.replace(/\s+/g,' ').slice(0,155)+(row.text.length>155?'…':'');
     button.appendChild(excerpt);
   }
   button.addEventListener('click',()=>{
     jump(row.hadithnumber);
-    const target=$(row.hadithnumber>10?'hj-lock':'hj-text');
+    const target=$(row.hadithnumber>FREE_HADITHS?'hj-lock':'hj-text');
     target?.scrollIntoView({behavior:'smooth',block:'center'});
   });
   searchResults.appendChild(button);
@@ -525,15 +440,4 @@ const control=num.closest('div');if(control&&!$('hj-total')){const total=documen
 const bookWrap=sel.closest('div');if(bookWrap&&!$('hj-chapter')){const wrapper=document.createElement('div');wrapper.className='hj-chapter-wrap';const label=document.createElement('label');label.htmlFor='hj-chapter';label.textContent='Poglavlja (ako su navedena u izvoru)';const select=document.createElement('select');select.id='hj-chapter';const opt=document.createElement('option');opt.value='';opt.textContent='Sva poglavlja';select.appendChild(opt);select.addEventListener('change',()=>{if(select.value)jump(select.value)});wrapper.append(label,select);bookWrap.appendChild(wrapper)}
 sync();render();loadIndex(state.book);loadChapters(state.lang,state.book);
 
-const checkoutPage = new URL(location.href);
-const checkoutIntent = checkoutPage.searchParams.get('vip') === 'checkout';
-const stripeResult = checkoutPage.searchParams.get('stripe_test');
-if (checkoutIntent || stripeResult) {
- checkoutPage.searchParams.delete('vip');
- checkoutPage.searchParams.delete('stripe_test');
- history.replaceState(history.state, '', checkoutPage.href);
- if (stripeResult === 'success') void checkPaymentReturn();
- else if (stripeResult === 'cancel') checkoutMessage('Testna uplata je prekinuta.');
- else if (checkoutIntent) void openLibraryCheckout();
-}
 })();
