@@ -27,6 +27,7 @@
   :focus-visible {outline:2px solid #ffe2a0;outline-offset:3px}
 </style>
 <script src="assets/romano-data.js" defer></script>
+<script src="assets/romano-vip-library.js" defer></script>
 <link rel="stylesheet" href="assets/romano-design.css">
 </head>
 <body>
@@ -61,11 +62,11 @@
         <button id="enc-smaller" type="button" aria-label="A− Smanji slova">A−</button>
       </div>
       <p class="hj-status" id="enc-status" role="status" aria-live="polite">Učitavam enciklopediju iz Romano Islam Huba…</p>
-      <article id="enc-text" class="hj-text" aria-label="Tekst hadisa"></article>
       <div class="hj-nav">
         <button id="enc-prev" type="button" disabled>← Palal</button>
         <button id="enc-next" type="button" disabled>Anglal →</button>
       </div>
+      <article id="enc-text" class="hj-text" aria-label="Tekst hadisa"></article>
       <div class="hj-controls enc-topics">
         <div>
           <label for="enc-search">Rode · Pretraga po riječima</label>
@@ -92,6 +93,7 @@ const article = document.querySelector('#enc-text');
 const previous = document.querySelector('#enc-prev');
 const next = document.querySelector('#enc-next');
 let entries = [];
+let loadVersion = 0;
 let matches = [];
 let selected = 0;
 let fontSize = 20;
@@ -151,11 +153,16 @@ function render() {
     return;
   }
   choices.selectedIndex = selected;
-  const { row } = matches[selected];
+  const { row, locked } = matches[selected];
   number.value = row.id;
   status.textContent = (selected + 1).toLocaleString('bs') + ' od ' + matches.length.toLocaleString('bs') +
     ' · Broj zapisa ' + row.id;
   text(article, 'h2', row.title);
+  if (locked) {
+    text(article, 'p', 'Prvih 20 zapisa dostupno je za besplatno čitanje.');
+    article.append(window.RomanoVipLibrary.action());
+    return;
+  }
   field(article, 'Bosanski prijevod', row.hadith_text);
   field(article, 'Objašnjenje', row.explanation);
   field(article, 'Pouke', row.benefits);
@@ -187,6 +194,7 @@ function filter() {
 }
 
 async function load() {
+  const version = ++loadVersion;
   try {
     const { data: catalog, source } = await window.RomanoData.catalog();
     const entry = catalog.books.find(book => book.path === hubPath && book.kind === 'page-content');
@@ -194,6 +202,10 @@ async function load() {
     const { datasets: data } = await window.RomanoData.book(entry, source);
     if (!Array.isArray(data.entries) || !data.entries.length || !Array.isArray(data.categories))
       throw new Error('Nedostaju zapisi ili teme.');
+    const privateRows = await window.RomanoVipLibrary.rpc('romano_vip_enciklopedia').catch(() => null);
+    if (version !== loadVersion) return;
+    children.clear();
+    scope.clear();
     for (const category of data.categories) {
       const siblings = children.get(category.parentId) || [];
       siblings.push(category);
@@ -203,10 +215,13 @@ async function load() {
       ...(children.get(0) || []).map(category => new Option(category.title, category.id)));
     topic.disabled = false;
     updateChapters();
-    entries = data.entries.map(row => ({
-      row,
-      index: fold([row.title, row.hadith_text, row.explanation, row.benefits, row.takhrij].join(' ')),
-    }));
+    const paid = new Map((privateRows || []).map(row => [String(row.id), row]));
+    entries = data.entries.map((preview, position) => {
+      const row = position < window.RomanoVipLibrary.previewPages ? preview : paid.get(String(preview.id));
+      const visible = row || {id: preview.id, title: preview.title, categoryIds: preview.categoryIds};
+      return {row: visible, locked: !row,
+        index: fold([visible.title, visible.hadith_text, visible.explanation, visible.benefits, visible.takhrij].join(' '))};
+    });
     search.disabled = false;
     number.disabled = false;
     filter();
@@ -240,7 +255,18 @@ document.querySelector('#enc-larger').addEventListener('click', () => resize(2))
 document.querySelector('#enc-smaller').addEventListener('click', () => resize(-2));
 previous.addEventListener('click', () => { if (selected > 0) { selected--; render(); } });
 next.addEventListener('click', () => { if (selected < matches.length - 1) { selected++; render(); } });
-window.addEventListener('DOMContentLoaded', load);
+window.addEventListener('DOMContentLoaded', () => {
+  void load();
+  void window.RomanoVipLibrary.client().then(client => {
+    client.auth.onAuthStateChange(event => {
+      if (event !== 'SIGNED_OUT') return;
+      ++loadVersion;
+      entries = []; matches = []; selected = 0;
+      filter();
+      setTimeout(load, 0);
+    });
+  }).catch(() => {});
+});
 </script>
 </body>
 </html>

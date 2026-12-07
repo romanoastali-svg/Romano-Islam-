@@ -16,14 +16,14 @@
 <section lang="rom" aria-labelledby="account-explanation-rom">
 <h2 id="account-explanation-rom">Sose te Priavine Tut?</h2>
 <p class="muted">O Konto valjani Tuke te Čitine o Knjige o Hadisja kotar 6 učenjakja, Historija kotar bare učenjakja, knjige so nikad našti ka arakhe! Hem knjige so čače but pare koštinena, sa prevodeja.</p>
-<p class="muted">O Konto Čerelape ki Web Romano Islam. Ako Već Isi Tut Konto, Akate Login Tut o Isto Mail hem e Lozinka. O Kurani hem o javer Besplatno Sadržaja ko Web hem ani Aplikacija Šaj te Koristine bizo Konto hem bizo činiba.</p>
+<p class="muted">Ako Već Isi Tut Konto, Akate Login Tut o Isto Mail hem e Lozinka. O Kurani hem o javer Besplatno Sadržaja ko Web hem ani Aplikacija Šaj te Koristine bizo Konto hem bizo činiba.</p>
 </section>
 <section lang="sr-Latn" aria-labelledby="account-explanation-sr">
 <h2 id="account-explanation-sr">Zašto se prijaviti?</h2>
 <p class="muted">Nalog ti je potreban za čitanje knjiga iz biblioteke. Tu su Hadisja sa zbirkama šest učenjaka, istorijska dela velikih učenjaka i prevedene knjige koje je teško pronaći, a inače mnogo koštaju.</p>
-<p class="muted">Nalog možeš napraviti na sajtu Romano Islam. Ako već imaš nalog, ovde se prijavi istim e-mailom i lozinkom. Kur’an i ostali besplatni sadržaji dostupni su na sajtu i u aplikaciji bez naloga i bez kupovine.</p>
+<p class="muted">Ako već imaš nalog, ovde se prijavi istim e-mailom i lozinkom. Kur’an i ostali besplatni sadržaji dostupni su na sajtu i u aplikaciji bez naloga i bez kupovine.</p>
 </section>
-<p id="account-site" class="muted">www.romano-islam.de/prijava.html</p></header>
+</header>
 <article aria-labelledby="title">
 <h1 id="title">Login tu / Loguj se</h1>
 <p id="intro" class="muted">Unesi e-mail i lozinku svog Romano Islam računa.</p>
@@ -46,15 +46,7 @@ const URL_API='https://tvrssnhqmcthptusyynk.supabase.co';
 const PUBLIC_KEY='sb_publishable_Z7qgxUiOmOzWMOltfs86EQ_YmHPmGBt';
 const $ = id => document.getElementById(id);
 
-if (location.hostname === 'app.romano-islam.de') {
-  const address = $('account-site');
-  const link = document.createElement('a');
-  const webLogin = new URL('https://www.romano-islam.de/prijava.html');
-  if (new URLSearchParams(location.search).get('egani') === 'checkout') webLogin.searchParams.set('egani', 'checkout');
-  link.href = webLogin.href;
-  link.textContent = address.textContent;
-  address.replaceChildren(link);
-}
+
 let client;
 let user = null;
 let busy = true;
