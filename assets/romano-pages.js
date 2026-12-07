@@ -35,7 +35,7 @@
 
       return html.replace(menuContainers, (_, open, close) => {
         const portal = open.includes('portal-drawer-links');
-        const links = stavke.map(({label, icon, appHref, webHref}) => {
+        const links = stavke.filter(item => portal || !/(^|\/)enciklopedia\.html(?:#.*)?$/.test(item.appHref)).map(({label, icon, appHref, webHref}) => {
           const href = portal ? webHref : appHref;
           const hrefValue = href.startsWith('#') ? href : new URL(href, root).href;
           const route = !portal && href.startsWith('#') ? href.slice(1) : '';
@@ -143,7 +143,7 @@ function riMountMenuAccount(accountUrl) {
       menu.append(link);
     }
     const label = document.createElement('span');
-    label.textContent = 'Priavin tu / Prijavi se';
+    label.textContent = 'Login tu / Loguj se';
     link.replaceChildren(label);
 
     const card = document.createElement('section');

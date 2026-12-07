@@ -32,7 +32,7 @@
 
   function action(className) {
     const link = document.createElement('a');
-    link.textContent = 'Prijavi se';
+    link.textContent = 'Loguj se';
     if (className) link.className = className;
     link.style.setProperty('background', '#e1c47f', 'important');
     link.style.setProperty('color', '#102c26', 'important');
