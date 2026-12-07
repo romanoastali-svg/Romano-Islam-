@@ -35,7 +35,7 @@
 
       return html.replace(menuContainers, (_, open, close) => {
         const portal = open.includes('portal-drawer-links');
-        const links = stavke.filter(item => portal || !/(^|\/)enciklopedia\.html(?:#.*)?$/.test(item.appHref)).map(({label, icon, appHref, webHref}) => {
+        const links = stavke.map(({label, icon, appHref, webHref}) => {
           const href = portal ? webHref : appHref;
           const hrefValue = href.startsWith('#') ? href : new URL(href, root).href;
           const route = !portal && href.startsWith('#') ? href.slice(1) : '';
