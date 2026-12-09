@@ -46,3 +46,44 @@
 
   window.RomanoVipLibrary = Object.freeze({client, rpc, action, previewPages: 20});
 })();
+
+/* ROMANO ISLAM: library reader protection only. */
+(() => {
+  'use strict';
+  const selector = '#hj-text, #hj-word-results, #enc-text, #ri-history-frame article, #ri-history-results';
+  const editable = 'input, textarea, select, button, a, [contenteditable="true"]';
+  const style = document.createElement('style');
+  style.id = 'ri-library-protection';
+  style.textContent = `
+    :is(${selector}) { -webkit-user-select:none!important; user-select:none!important; -webkit-touch-callout:none; }
+    :is(${selector}) :is(${editable}) { -webkit-user-select:auto!important; user-select:auto!important; -webkit-touch-callout:default; }
+    :is(#hj-text,#enc-text,#ri-history-frame article) {
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='310' height='180'%3E%3Ctext x='22' y='110' transform='rotate(-25 155 90)' font-family='sans-serif' font-size='20' font-weight='bold' fill='%23c9a85d' fill-opacity='.16'%3EROMANO ISLAM%3C/text%3E%3C/svg%3E") !important;
+      background-repeat:repeat!important;
+    }
+    @media print { :is(${selector}) { display:none!important; } }
+  `;
+  document.head.append(style);
+  function protectedTarget(event) {
+    const target = event.target instanceof Element ? event.target : event.target?.parentElement;
+    return !!target?.closest(selector) && !target.closest(editable);
+  }
+  function protectedSelection() {
+    const selection = document.getSelection();
+    if (!selection || selection.isCollapsed) return false;
+    for (let i=0; i<selection.rangeCount; i++) {
+      const range=selection.getRangeAt(i);
+      if ([...document.querySelectorAll(selector)].some(node => range.intersectsNode(node))) return true;
+    }
+    return false;
+  }
+  for(const name of ['copy','cut']) document.addEventListener(name, event => {
+    if (protectedTarget(event) || protectedSelection()) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }
+  }, true);
+  for(const name of ['contextmenu','dragstart','selectstart']) document.addEventListener(name,event => {
+    if(protectedTarget(event)) event.preventDefault();
+  },true);
+})();
