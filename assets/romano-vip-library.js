@@ -57,10 +57,6 @@
   style.textContent = `
     :is(${selector}) { -webkit-user-select:none!important; user-select:none!important; -webkit-touch-callout:none; }
     :is(${selector}) :is(${editable}) { -webkit-user-select:auto!important; user-select:auto!important; -webkit-touch-callout:default; }
-    :is(#hj-text,#enc-text,#ri-history-frame article) {
-      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='310' height='180'%3E%3Ctext x='22' y='110' transform='rotate(-25 155 90)' font-family='sans-serif' font-size='20' font-weight='bold' fill='%23c9a85d' fill-opacity='.16'%3EROMANO ISLAM%3C/text%3E%3C/svg%3E") !important;
-      background-repeat:repeat!important;
-    }
     @media print { :is(${selector}) { display:none!important; } }
   `;
   document.head.append(style);
