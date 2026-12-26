@@ -121,7 +121,7 @@ window.riFontControls={set,getPercent:()=>percent};
     markup = markup.replace(/<script\b[^>]*id=["']ri-reader-font-controls-script["'][^>]*>[\s\S]*?<\/script>/gi, '');
     if (markup.includes('id="ri-global-font-controls"')) return markup;
     const setup = '<script id="ri-global-font-controls">(' + riInstallFontControls.toString() + ')();<\/script>';
-    const closingBody = markup.toLowerCase().lastIndexOf('</body>');
+    const closingBody = [...markup.matchAll(/<\/body>/gi)].pop()?.index ?? -1;
     return closingBody >= 0 ? markup.slice(0, closingBody) + setup + markup.slice(closingBody) : markup + setup;
   }
 
@@ -234,7 +234,7 @@ function riMountMenuAccount(accountUrl) {
   function withMenuAccount(markup) {
     const accountUrl = JSON.stringify(new URL('prijava.html', root).href).replace(/</g, '\\u003c');
     const setup = '<script id="ri-menu-account">(' + riMountMenuAccount.toString() + ')(' + accountUrl + ');<\/script>';
-    const closingBody = markup.toLowerCase().lastIndexOf('</body>');
+    const closingBody = [...markup.matchAll(/<\/body>/gi)].pop()?.index ?? -1;
     return closingBody >= 0 ? markup.slice(0, closingBody) + setup + markup.slice(closingBody) : markup + setup;
   }
 
@@ -304,7 +304,7 @@ function riMountMenuAccount(accountUrl) {
     if (page.extra) {
       const setup = '<script>RomanoPage.addBooks(' + JSON.stringify(page.section) +
         ').catch(() => {});<\/script>';
-      const closingBody = markup.toLowerCase().lastIndexOf('</body>');
+      const closingBody = [...markup.matchAll(/<\/body>/gi)].pop()?.index ?? -1;
       if (closingBody >= 0) markup = markup.slice(0, closingBody) + setup + markup.slice(closingBody);
     }
     document.open();
