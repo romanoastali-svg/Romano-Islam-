@@ -46,6 +46,7 @@ public final class MainActivity extends Activity {
         WebSettings settings = web.getSettings();
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
+        settings.setCacheMode(WebSettings.LOAD_NO_CACHE);
         settings.setAllowFileAccess(false);
         settings.setAllowContentAccess(false);
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
@@ -74,6 +75,7 @@ public final class MainActivity extends Activity {
             ServiceWorkerController workers = ServiceWorkerController.getInstance();
             workers.getServiceWorkerWebSettings().setAllowFileAccess(false);
             workers.getServiceWorkerWebSettings().setAllowContentAccess(false);
+            workers.getServiceWorkerWebSettings().setCacheMode(WebSettings.LOAD_NO_CACHE);
             workers.setServiceWorkerClient(new ServiceWorkerClient() {
                 @Override
                 public WebResourceResponse shouldInterceptRequest(WebResourceRequest request) {
@@ -95,6 +97,13 @@ public final class MainActivity extends Activity {
             });
         }
         setContentView(root);
+        // Clear only the WebView resource cache when the active app snapshot changes.
+        String snapshot = nativeVersionCode() + ":" + (updates == null ? "bundled" : updates.sessionId());
+        android.content.SharedPreferences cacheState = getSharedPreferences("romano-resource-cache", MODE_PRIVATE);
+        if (!snapshot.equals(cacheState.getString("snapshot", ""))) {
+            web.clearCache(true);
+            cacheState.edit().putString("snapshot", snapshot).apply();
+        }
         if (savedInstanceState == null || web.restoreState(savedInstanceState) == null) web.loadUrl(START);
     }
 
