@@ -188,9 +188,51 @@ public final class MainActivity extends Activity {
         super.onSaveInstanceState(state);
     }
 
+    // Back navigation must not reload missing pages from an older app snapshot.
+    private boolean canReturnTo(String url) {
+        if (url == null || url.isEmpty()) return false;
+        Uri uri = Uri.parse(url);
+        if (!isLocal(uri)) return false;
+        String file = uri.getPath().substring(APP_PATH.length());
+        if (file.isEmpty() || file.startsWith("/") || file.contains("\\")) return false;
+        for (String segment : file.split("/")) {
+            if (segment.equals(".") || segment.equals("..")) return false;
+        }
+        try (java.io.InputStream input = updates != null && updates.hasSnapshot()
+                ? updates.open(file) : getAssets().open("romano/" + file)) {
+            return input != null;
+        } catch (IOException error) {
+            return false;
+        }
+    }
+
+    private boolean backFallbackHome;
+
     @Override
     public void onBackPressed() {
-        if (web.canGoBack()) web.goBack();
-        else super.onBackPressed();
+        if (web == null) {
+            super.onBackPressed();
+            return;
+        }
+        String current = web.getUrl();
+        if (backFallbackHome && START.equals(current)) {
+            super.onBackPressed();
+            return;
+        }
+        android.webkit.WebBackForwardList history = web.copyBackForwardList();
+        int position = history.getCurrentIndex();
+        for (int i = position - 1; i >= 0; i--) {
+            android.webkit.WebHistoryItem item = history.getItemAtIndex(i);
+            if (item != null && canReturnTo(item.getUrl())) {
+                web.goBackOrForward(i - position);
+                return;
+            }
+        }
+        if (START.equals(current)) {
+            super.onBackPressed();
+        } else {
+            backFallbackHome = true;
+            web.loadUrl(START);
+        }
     }
 }
