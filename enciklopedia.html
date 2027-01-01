@@ -31,6 +31,8 @@
 <script src="assets/romano-data.js" defer></script>
 <script src="assets/romano-vip-library.js" defer></script>
 <link rel="stylesheet" href="assets/romano-design.css">
+
+<style>body{font-family:system-ui,-apple-system,sans-serif;color:#f2eee3} h1,h2,.brand,.app-top strong{font-family:system-ui,-apple-system,sans-serif!important;font-weight:300!important;font-style:italic!important;color:#efd074!important} button,input,select,label{font-family:system-ui,-apple-system,sans-serif!important;color:#f2eee3!important}</style>
 </head>
 <body>
 <header class="app-top">
@@ -60,8 +62,8 @@
         <div><label for="enc-chapter">O poglavlje</label><select id="enc-chapter" disabled></select></div>
       </div>
       <div class="hj-langs" role="group" aria-label="Veličina slova">
-        <button id="enc-larger" type="button" aria-label="A+ Povećaj slova">A+</button>
-        <button id="enc-smaller" type="button" aria-label="A− Smanji slova">A−</button>
+        <button id="enc-larger" type="button" aria-label="A+ Bajračer o slovja">A+</button>
+        <button id="enc-smaller" type="button" aria-label="A− Tiknjačer o slovja">A−</button>
       </div>
       <p class="hj-status" id="enc-status" role="status" aria-live="polite">Učitavam enciklopediju iz Romano Islam Huba…</p>
       <div class="hj-nav">
@@ -71,7 +73,7 @@
       <article id="enc-text" class="hj-text" aria-label="O teksti hadisengo"></article>
       <div class="hj-controls enc-topics">
         <div>
-          <label for="enc-search">Rode · Pretraga po riječima</label>
+          <label for="enc-search">Rode · Rode po riječima</label>
           <input id="enc-search" type="search" disabled>
         </div>
         <div>

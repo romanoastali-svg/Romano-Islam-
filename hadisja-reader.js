@@ -424,7 +424,7 @@ searchForm.addEventListener('submit',async event=>{
      :'Nije pronađen hadis za taj izraz u izabranoj zbirci i jeziku.';
    showSearchResults();
  }catch(error){
-   if(id===requestId)searchStatus.textContent='Pretraga trenutno nije dostupna. Provjeri internet ili podatke za taj jezik.';
+   if(id===requestId)searchStatus.textContent='Rode trenutno nije dostupna. Provjeri internet ili podatke za taj jezik.';
  }finally{if(id===requestId)searchButton.disabled=false}
 });
 function invalidateSearch(){requestId++;matches=[];searchResults.replaceChildren();searchStatus.textContent='';searchButton.disabled=false}
