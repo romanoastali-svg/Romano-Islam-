@@ -575,9 +575,7 @@ body.ri-home-active .ri-show-nav{display:grid}#app.menu-open .ri-show-nav{displa
 #romane.ri-reference-reader .ri-show-save{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}#romane.ri-reference-reader .ri-show-save img{width:19px;height:20px}
 #romane.ri-reference-reader .ri-show-save[aria-pressed=true]{color:#ffe7a2!important}#romane.ri-reference-reader .reader-footer button:disabled{opacity:.45}
 
-/* Shared UI typography and colours from the approved home screen. */
-body :is(.page-heading,.surah-title h2,h1,h2,h3):not([lang=ar]):not([dir=rtl]) {font-family:Georgia,"Times New Roman",serif!important; color:var(--ri-show-gold)!important;}
-body :is(label,button,select,input,summary,.hj-status,.hj-intro,.hj-credit,.hj-note):not([lang=ar]):not([dir=rtl]) {font-family:system-ui,-apple-system,sans-serif!important;}
-body :is(label,summary,.hj-status,.hj-intro,.hj-credit,.hj-note) {color:var(--ri-show-cream)!important;}
-body :is(input,select) {color:var(--ri-show-cream)!important;}
-body :is(.hj-text,.romane-text,.mlivo-text,.translation,#bosanskiText) {color:var(--ri-show-cream)!important;}
+/* Approved lettering and palette; no layout or behavior changes. */
+.ri-show-brand div{font-family:system-ui,-apple-system,sans-serif!important;color:#efd074!important;-webkit-text-fill-color:#efd074!important;font-weight:300!important;font-style:italic!important;text-shadow:none!important}
+.page:not(.home) :is(h1,h2,h3,.page-heading,.surah-title h2),.app-top strong,.brand{font-family:system-ui,-apple-system,sans-serif!important;font-weight:300!important;font-style:italic!important;color:#efd074!important;-webkit-text-fill-color:#efd074!important;background-image:none!important;text-shadow:none!important}
+.page:not(.home) :is(button,input,select,label,summary),#hadisja-reader :is(button,input,select,label),.hj-controls :is(button,input,select,label){font-family:system-ui,-apple-system,sans-serif!important;color:#f2eee3!important}
