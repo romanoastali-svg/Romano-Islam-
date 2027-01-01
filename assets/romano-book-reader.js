@@ -158,7 +158,7 @@ function protectReaderText(element) {
         ++load;
         pages = [];
         search.replaceChildren();
-        message('Te Čitine o knjige…');
+        message('Učitavanje knjige…');
         setTimeout(() => open(active), 0);
       }
     });
@@ -173,7 +173,7 @@ function protectReaderText(element) {
     $('ri-history-prev').disabled = $('ri-history-next').disabled = true;
     $('ri-history-position').textContent = '–';
     heading.textContent = entry.id === 'tom-1' && entry.section === 'tabari' ? 'Historia Tabaria' : entry.title;
-    message('Te Čitine o knjige…');
+    message('Učitavanje knjige…');
     try {
       const data = await RomanoData.book(entry, catalogSource);
       if (ticket !== load) return;
@@ -198,7 +198,7 @@ function protectReaderText(element) {
         pages = data.pages;
       }
       const last = pages.at(-1).number;
-      $('ri-history-contents').querySelector('summary').textContent = 'Sadrzaj · ' + pages[0].number + '–' + last;
+      $('ri-history-contents').querySelector('summary').textContent = 'Sadržaj · ' + pages[0].number + '–' + last;
       pages.forEach((page, i) => {
         if (page.title || i === 0) {
           const item = button(page.title || 'Stranica ' + page.number, () => {
@@ -259,7 +259,7 @@ function protectReaderText(element) {
         break;
       }
     });
-    if (!search.childElementCount) search.textContent = 'Nane Rezultati.';
+    if (!search.childElementCount) search.textContent = 'Nema rezultata.';
   };
 
   message('Učitavanje kataloga…');
