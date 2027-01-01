@@ -300,9 +300,50 @@ function riMountMenuAccount(accountUrl) {
       // Keep the original title and its actual A− / A+ toolbar in place and usable.
       const originalTitle=title.closest('.surah-title');if(originalTitle){originalTitle.classList.add('ri-show-original-title');head.append(originalTitle);}
       const switcher=el('div','ri-show-switch');switcher.setAttribute('aria-label','Prijevod');const romBtn=el('button','','Romane'),bsBtn=el('button','','Bosanski');romBtn.type=bsBtn.type='button';switcher.append(romBtn,bsBtn);head.append(switcher,image('ornament','ri-show-deco'));page.prepend(head);
-      const rom=$('romaneTranslation'),bs=$('romaneBosnian');function state(){const r=!!rom?.checked,b=!!bs?.checked||!!$('romaneKorkut')?.checked;romBtn.classList.toggle('selected',r);bsBtn.classList.toggle('selected',b);romBtn.setAttribute('aria-pressed',String(r));bsBtn.setAttribute('aria-pressed',String(b));}
-      function switchLang(lang){if(!rom||!bs)return;rom.checked=lang==='romane';bs.checked=lang==='bosanski';rom.dispatchEvent(new Event('change',{bubbles:true}));bs.dispatchEvent(new Event('change',{bubbles:true}));state();}
-      romBtn.onclick=()=>switchLang('romane');bsBtn.onclick=()=>switchLang('bosanski');for(const id of ['romaneTranslation','romaneBosnian','romaneKorkut'])$(id)?.addEventListener('change',state);state();
+      const rom=$('romaneTranslation'),bs=$('romaneBosnian'),korkut=$('romaneKorkut');
+      const bosnianControls=[bs,korkut].filter(Boolean);
+      let changingLanguage=false;
+      let lastBosnian=bosnianControls.filter(input=>input.checked);
+      function state(){const r=!!rom?.checked,b=bosnianControls.some(input=>input.checked);romBtn.classList.toggle('selected',r);bsBtn.classList.toggle('selected',b);romBtn.setAttribute('aria-pressed',String(r));bsBtn.setAttribute('aria-pressed',String(b));}
+      // Each change must be dispatched before setting the next checkbox:
+      // the original reader redraws its controls from saved settings on every event.
+      function setLanguageControl(input,checked){if(!input||input.checked===checked)return;input.checked=checked;input.dispatchEvent(new Event('change',{bubbles:true}));}
+      function rememberBosnian(){const enabled=bosnianControls.filter(input=>input.checked);if(enabled.length)lastBosnian=enabled;}
+      function switchLang(lang){
+        if(!rom||!bs||changingLanguage)return;
+        changingLanguage=true;
+        try{
+          if(lang==='romane'){
+            rememberBosnian();
+            for(const input of bosnianControls)setLanguageControl(input,false);
+            setLanguageControl(rom,true);
+          }else{
+            setLanguageControl(rom,false);
+            if(!bosnianControls.some(input=>input.checked)){
+              for(const input of (lastBosnian.length?lastBosnian:[bs]))setLanguageControl(input,true);
+            }
+            rememberBosnian();
+          }
+        }finally{changingLanguage=false;state();}
+      }
+      function languageChanged(event){
+        if(changingLanguage)return;
+        const input=event.currentTarget;
+        changingLanguage=true;
+        try{
+          if(input===rom&&rom.checked){
+            rememberBosnian();
+            for(const other of bosnianControls)setLanguageControl(other,false);
+          }else if(bosnianControls.includes(input)&&input.checked){
+            setLanguageControl(rom,false);
+            rememberBosnian();
+          }else if(bosnianControls.includes(input)){rememberBosnian();}
+        }finally{changingLanguage=false;state();}
+      }
+      romBtn.onclick=()=>switchLang('romane');bsBtn.onclick=()=>switchLang('bosanski');
+      for(const input of [rom,...bosnianControls])input?.addEventListener('change',languageChanged);
+      // Normalize previously saved mixed-language selections; keep Romane if it was enabled.
+      if(rom?.checked&&bosnianControls.some(input=>input.checked))switchLang('romane');else state();
       let data;try{data=JSON.parse($('appData').textContent)}catch{}
       function updateTitle(){const current=title.textContent||'1. El-Fatiha';const sura=Number($('romaneSurah')?.value)||1;nameText.textContent=current.replace(/^\d+\.\s*/,'');count.textContent=sura+' • '+(data?.counts?.[sura-1]||$('romaneCounter')?.textContent?.split(' ')[0]||'')+' ajeta';}
       new MutationObserver(updateTitle).observe(title,{childList:true,subtree:true});updateTitle();
