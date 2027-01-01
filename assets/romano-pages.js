@@ -258,7 +258,7 @@ function riMountMenuAccount(accountUrl) {
       if(!page || page.dataset.riReferenceMounted) return;
       page.dataset.riReferenceMounted='1';page.classList.add('ri-reference-home');
       const content=el('div','ri-show-home');
-      const brand=el('button','ri-show-brand');brand.type='button';brand.setAttribute('aria-label','ROMANO ISLAM · Glavno meni');brand.append(image('logo'),el('div','','ROMANO ISLAM'));brand.addEventListener('click',()=>$('menuToggle')?.click());content.append(brand);
+      const brand=el('div','ri-show-brand');brand.append(image('logo'),el('div','','ROMANO ISLAM'));content.append(brand);
       const q=el('a','ri-show-quran');q.href=routeHref('readers/curani.html');q.setAttribute('aria-label',paths.get('readers/curani.html')?.label||'Čitin o Kur’ani');
       const languages=el('span','ri-show-quran-language');languages.append('Romane ',el('b','','•'),' Bosanski');
       const calligraphy=image('quran','ri-show-calligraphy');calligraphy.alt='القرآن الكريم';calligraphy.removeAttribute('aria-hidden');
@@ -295,7 +295,7 @@ function riMountMenuAccount(accountUrl) {
       const page=$('romane'),title=$('romaneTitle'),body=$('romaneBody'),verses=$('romaneVerses');
       if(!page||!title||!body||!verses||page.dataset.riReferenceMounted)return;
       page.dataset.riReferenceMounted='1';page.classList.add('ri-reference-reader');
-      const head=el('div','ri-show-reading-head');const back=el('a','ri-show-back','←');back.href=routeHref('index.html');back.setAttribute('aria-label','Angluni Strana');head.append(back);
+      const head=el('div','ri-show-reading-head');const back=el('a','ri-show-back');back.href=routeHref('index.html');back.setAttribute('aria-label','Palal – Angluni Strana');const arrow=el('b','','←');arrow.setAttribute('aria-hidden','true');back.append(arrow,el('small','','Palal'));head.append(back);
       const name=el('div','ri-show-reader-name'),nameText=el('span'),count=el('small');name.append(nameText,count);head.append(name);
       // Keep the original title and its actual A− / A+ toolbar in place and usable.
       const originalTitle=title.closest('.surah-title');if(originalTitle){originalTitle.classList.add('ri-show-original-title');head.append(originalTitle);}
@@ -337,6 +337,16 @@ function riMountMenuAccount(accountUrl) {
     return closingBody >= 0 ? markup.slice(0, closingBody) + setup + markup.slice(closingBody) : markup + setup;
   }
 
+  function withPalalBack(markup, page) {
+    if (page.portal || !markup.includes('id="menuToggle"') || markup.includes('id="ri-palal-style"')) return markup;
+    const button = "<button type=\"button\" class=\"menu-button ri-palal-back\" id=\"menuToggle\" aria-label=\"Palal – Angluni Strana\"><b aria-hidden=\"true\">←</b><small>Palal</small></button>";
+    const style = "<style id=\"ri-palal-style\">\n/* Same navigation position and header; only the drawer control becomes Back. */\n#menuToggle.ri-palal-back,.ri-show-back{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:0!important;min-width:40px!important;min-height:44px!important;width:44px!important;height:44px!important;border:0!important;border-radius:0!important;padding:0!important;background:transparent!important;box-shadow:none!important;color:var(--ri-show-gold,var(--gold,#e1c47f))!important;text-decoration:none!important;line-height:1!important;cursor:pointer}\n#menuToggle.ri-palal-back b,.ri-show-back b{font:400 27px/1 system-ui,sans-serif!important;color:inherit!important}\n#menuToggle.ri-palal-back small,.ri-show-back small{font:500 11px/1.2 system-ui,sans-serif!important;color:inherit!important}\n#menuToggle.ri-palal-back:focus-visible,.ri-show-back:focus-visible{outline:2px solid #e1c47f;outline-offset:2px}\n#mainMenu,#dismissMenu{display:none!important}\n.ri-show-brand{cursor:default!important}\n</style>";
+    return markup.replace(/<button\b[^>]*\bid="menuToggle"[^>]*>[\s\S]*?<\/button>/i, button)
+      .replace("function openMenu(){$('mainMenu').hidden=false;$('dismissMenu').hidden=false;$('app').classList.add('menu-open');$('menuToggle').setAttribute('aria-expanded','true');$('closeMenu').focus({preventScroll:true})}", "function openMenu(){location.assign(new URL('index.html#home',document.baseURI).href)}")
+      .replace("$('menuToggle').addEventListener('click',()=>{$('mainMenu').hidden?openMenu():closeMenu()});", "$('menuToggle').addEventListener('click',openMenu);")
+      .replace(/<\/head>/i, style + '</head>');
+  }
+
   async function render(page) {
     const snapshot = await RomanoData.catalog();
     const available = new Map(snapshot.data.books.filter(entry => entry.kind === 'page-content')
@@ -355,7 +365,7 @@ function riMountMenuAccount(accountUrl) {
       return escapeJSON(type === 'q' ? JSON.stringify(value) : type === 'm' ? {...map.osnova, ...value} : value);
     });
     const styled = html.replace(/<\/head>/i, designLink + '</head>');
-    return withReferenceDesign(withMenuAccount(withFontControls(await renderMenu(styled, snapshot))), snapshot, page);
+    return withReferenceDesign(withPalalBack(withMenuAccount(withFontControls(await renderMenu(styled, snapshot))), page), snapshot, page);
   }
 
   async function expand(source) {
