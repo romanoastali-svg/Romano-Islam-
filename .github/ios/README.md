@@ -41,3 +41,4 @@ pod **Romano Islam → TestFlight**. Odatle se dodaje internim testerima.
 
 Na Macu se projekt može otvoriti preko `RomanoIslam.xcodeproj`. Za potpisivanje
 u Xcodeu odaberi svoj Apple Developer tim u **Signing & Capabilities**.
+Nova ikonica aplikacije.
