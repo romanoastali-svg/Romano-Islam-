@@ -326,24 +326,17 @@ function riMountMenuAccount(accountUrl) {
           }
         }finally{changingLanguage=false;state();}
       }
-      function languageChanged(event){
+      // Detailed reader controls are independent. Only the two top shortcuts
+      // choose an exclusive translation; manual checkbox changes never clear another.
+      function languageChanged(){
         if(changingLanguage)return;
-        const input=event.currentTarget;
-        changingLanguage=true;
-        try{
-          if(input===rom&&rom.checked){
-            rememberBosnian();
-            for(const other of bosnianControls)setLanguageControl(other,false);
-          }else if(bosnianControls.includes(input)&&input.checked){
-            setLanguageControl(rom,false);
-            rememberBosnian();
-          }else if(bosnianControls.includes(input)){rememberBosnian();}
-        }finally{changingLanguage=false;state();}
+        rememberBosnian();
+        state();
       }
       romBtn.onclick=()=>switchLang('romane');bsBtn.onclick=()=>switchLang('bosanski');
       for(const input of [rom,...bosnianControls])input?.addEventListener('change',languageChanged);
-      // Normalize previously saved mixed-language selections; keep Romane if it was enabled.
-      if(rom?.checked&&bosnianControls.some(input=>input.checked))switchLang('romane');else state();
+      // Preserve mixed-language selections restored from the original reader.
+      state();
       let data;try{data=JSON.parse($('appData').textContent)}catch{}
       function updateTitle(){const current=title.textContent||'1. El-Fatiha';const sura=Number($('romaneSurah')?.value)||1;nameText.textContent=current.replace(/^\d+\.\s*/,'');count.textContent=sura+' • '+(data?.counts?.[sura-1]||$('romaneCounter')?.textContent?.split(' ')[0]||'')+' ajeta';}
       new MutationObserver(updateTitle).observe(title,{childList:true,subtree:true});updateTitle();
