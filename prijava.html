@@ -45,7 +45,7 @@
 <div id="password-wrap"><label for="password">Lozinka</label><input id="password" type="password" autocomplete="current-password" required minlength="6" maxlength="128"></div>
 <button id="submit" type="submit" class="wide" disabled>Učitavanje…</button>
 </form>
-<section id="account" hidden><p>Prijavljen/a si kao:</p><p id="account-email"></p><button type="button" id="logout" class="wide">Odjavi se</button></section>
+<section id="account" hidden><p>Prijavimo ijan</p><p id="account-email"></p><button type="button" id="logout" class="wide">Odjavin tu</button></section>
 <noscript><p>Za prijavu uključi JavaScript u pregledniku.</p></noscript>
 </article>
 
@@ -90,7 +90,7 @@ function render() {
   $('account').hidden = !user;
   $('auth-form').hidden = !!user;
   $('intro').hidden = !!user;
-  $('title').textContent = user ? 'Moj račun' : 'Login tu / Loguj se';
+  $('title').textContent = user ? 'Mo Racuni' : 'Login tu / Loguj se';
   $('account-email').textContent = user?.email || '';
   $('submit').textContent = busy ? 'Sačekaj…' : 'Login tu / Loguj se';
   $('submit').disabled = busy || !client;

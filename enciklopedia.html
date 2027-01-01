@@ -51,13 +51,13 @@
           <select id="enc-collection"><option>Enciklopedija hadisa</option></select>
         </div>
         <div>
-          <label for="enc-number">Broj hadisa</label>
+          <label for="enc-number">O broja kotar hadisja</label>
           <input id="enc-number" type="number" inputmode="numeric" min="1" step="1" disabled>
         </div>
       </div>
       <div class="hj-controls enc-topics">
         <div><label for="enc-topic">Tema</label><select id="enc-topic" disabled></select></div>
-        <div><label for="enc-chapter">Poglavlje</label><select id="enc-chapter" disabled></select></div>
+        <div><label for="enc-chapter">O poglavlje</label><select id="enc-chapter" disabled></select></div>
       </div>
       <div class="hj-langs" role="group" aria-label="Veličina slova">
         <button id="enc-larger" type="button" aria-label="A+ Povećaj slova">A+</button>
@@ -68,14 +68,14 @@
         <button id="enc-prev" type="button" disabled>← Palal</button>
         <button id="enc-next" type="button" disabled>Anglal →</button>
       </div>
-      <article id="enc-text" class="hj-text" aria-label="Tekst hadisa"></article>
+      <article id="enc-text" class="hj-text" aria-label="O teksti hadisengo"></article>
       <div class="hj-controls enc-topics">
         <div>
           <label for="enc-search">Rode · Pretraga po riječima</label>
           <input id="enc-search" type="search" disabled>
         </div>
         <div>
-          <label for="enc-results">Izaberi hadis</label>
+          <label for="enc-results">Birin o hadisi</label>
           <select id="enc-results" disabled></select>
         </div>
       </div>
@@ -151,7 +151,7 @@ function render() {
   previous.disabled = selected <= 0 || !matches.length;
   next.disabled = selected >= matches.length - 1;
   if (!matches.length) {
-    status.textContent = 'Nema rezultata.';
+    status.textContent = 'Nane Rezultati.';
     return;
   }
   choices.selectedIndex = selected;
@@ -173,7 +173,7 @@ function render() {
   const original = document.createElement('details');
   text(original, 'summary', 'Arapski tekst i objašnjenje');
   field(original, 'Naslov', row.title_ar, true);
-  field(original, 'Tekst hadisa', row.hadith_text_ar, true);
+  field(original, 'O teksti hadisengo', row.hadith_text_ar, true);
   field(original, 'Objašnjenje', row.explanation_ar, true);
   field(original, 'Pouke', row.benefits_ar, true);
   field(original, 'Ocjena predaje', row.grade_ar, true);
