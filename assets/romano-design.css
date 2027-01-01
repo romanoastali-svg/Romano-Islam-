@@ -182,3 +182,345 @@ html, body { background-color: var(--bg); }
   font-size: 0 !important;
   background: var(--ri-menu-art) center / contain no-repeat;
 }
+
+/* ============================================================
+   ROMANO ISLAM — smaragdna tema (probna, 2027-01-01)
+   Only painted appearance: no layout, typography, content,
+   navigation, sizes or functionality is changed.
+   ============================================================ */
+:root {
+  --bg: #00150e;
+  --page: #001911;
+  --gold: #f0cc75;
+  --ink: #fffdf5;
+  --muted: #becfc4;
+  --ri-emerald-page:
+    radial-gradient(ellipse at 0% 0%, #008b47b8 0%, #00733c38 26%, transparent 46%),
+    radial-gradient(ellipse at 100% 100%, #008c4abb 0%, #006b3935 27%, transparent 47%),
+    linear-gradient(138deg, #073b25 0%, #00160e 34%, #00130c 67%, #063722 100%);
+  --ri-emerald-reader:
+    radial-gradient(ellipse at 0% 0%, #00733d87 0%, transparent 34%),
+    radial-gradient(ellipse at 100% 100%, #007c4390 0%, transparent 35%),
+    linear-gradient(145deg, #062c1e, #00150d 34%, #00160f 70%, #064129);
+  --ri-emerald-card:
+    radial-gradient(ellipse at 0% 0%, #00a95670 0%, transparent 41%),
+    radial-gradient(ellipse at 100% 100%, #00b7607d 0%, transparent 43%),
+    linear-gradient(130deg, #073e27, #001a10 48%, #00170e 67%, #06432a);
+  --ri-emerald-control: linear-gradient(140deg, #075033, #00251a 52%, #053e29);
+  --ri-emerald-active: linear-gradient(135deg, #0d7146, #075233 55%, #063c26);
+  --ri-emerald-bar: linear-gradient(105deg, #063a26, #001b12 48%, #052d1e);
+  --ri-emerald-edge: #d3f8e6d9;
+  --ri-emerald-edge-soft: #d3f8e67d;
+  --ri-emerald-line: #d9b8669c;
+  --ri-emerald-glow: 0 0 7px #24ff9b35, inset 0 0 9px #26ffa019;
+  --ri-emerald-frame: inset 0 0 0 1px #e0fff0c4, inset 0 0 11px #1cff8e2b;
+}
+html, body {
+  background-color: var(--bg);
+  color: var(--ink);
+}
+#app { background: var(--ri-emerald-reader); }
+#content { background: var(--ri-emerald-reader); }
+#home.home, .home { background: var(--ri-emerald-page) !important; }
+.page:not(.home), #romane, #reader, #bosanski, #listen, #latin,
+#bookmarks, #settings, #historija, #hadis, #tefsir, #ehlibejt,
+#eknjige, #amendar, #aplikacija, #podrska, #izgovor {
+  background: var(--ri-emerald-reader) !important;
+}
+.page { box-shadow: var(--ri-emerald-frame); }
+.topbar, .app-top {
+  background: var(--ri-emerald-bar) !important;
+  border-bottom-color: var(--ri-emerald-edge-soft);
+}
+.brand, .app-top strong { color: var(--gold); }
+.menu-button span { background-color: var(--gold); }
+#mainMenu.ri-unified-menu, #portalDrawer, #portalDrawer.ri-unified-menu, .drawer {
+  background: var(--ri-emerald-page) !important;
+  color: var(--ink) !important;
+  box-shadow: var(--ri-emerald-frame);
+}
+.design-menu a, .drawer .design-menu a,
+#mainMenu .ri-menu-link, #portalDrawer .portal-drawer-link,
+.ri-unified-menu .ri-menu-link {
+  background: var(--ri-emerald-card) !important;
+  border-color: var(--ri-emerald-edge) !important;
+  color: var(--ink) !important;
+  box-shadow: var(--ri-emerald-glow) !important;
+}
+.design-menu a:hover, .drawer .design-menu a:hover,
+#mainMenu .ri-menu-link:hover, #portalDrawer .portal-drawer-link:hover {
+  background: var(--ri-emerald-active) !important;
+  border-color: #f9e3a7 !important;
+}
+#mainMenu .ri-menu-link[aria-current="page"],
+#portalDrawer .portal-drawer-link[aria-current="page"],
+.drawer .design-menu a[aria-current="page"], .ri-unified-menu .ri-menu-link[aria-current="page"] {
+  border-color: var(--gold) !important;
+  background: var(--ri-emerald-active) !important;
+  box-shadow: 0 0 8px #f0cc7540, inset 0 0 8px #e5c3651a !important;
+}
+.design-icon, .design-menu b, #mainMenu :is(.ri-menu-icon,.ri-menu-link b),
+#portalDrawer :is(.menu-ico,.menu-next), .ri-unified-menu .ri-menu-icon,
+.ri-unified-menu .ri-menu-link b, .ri-unified-menu h2,
+.ri-unified-menu .portal-drawer-title { color: var(--gold) !important; }
+/* Existing logos, images, icons and ornament geometry are untouched. */
+:is(.page-heading, .hero h1, .hero .design-title, .surah-title > p, h1) {
+  color: var(--ink) !important;
+  background-image: none !important;
+  -webkit-text-fill-color: var(--ink) !important;
+  filter: none;
+  text-shadow: 0 2px 3px #0007;
+}
+.surah-title h2 { color: var(--gold); }
+.hero p, .home-introduction, .about-text { color: var(--ink); }
+.muted, .note, .credit, .source-note, .drawer-credit,
+.home-section-label, .surah-row small, .setting-row small {
+  color: var(--muted);
+}
+/* Existing cards and controls, with a white hairline and soft green light. */
+.continue, .surah-title, .memory-folder, .text-display-options,
+.trial-note, #home .ri-home-intro > summary, #home .ri-home-support,
+#podrska .ri-app-support-card, #podrska .ri-support-account,
+.ri-ref-tile, .ri-footnote, .ri-fatiha-panel,
+.egani-tomes, #egani-library > a, #egani-library > .egani-folder > summary,
+#ri-history-page, #verseSearch {
+  background: var(--ri-emerald-card) !important;
+  border-color: var(--ri-emerald-edge) !important;
+  color: var(--ink);
+  box-shadow: var(--ri-emerald-glow);
+}
+.button, .home-actions .button, .drawer-link,
+#historija button, .ri-go-to-verse, .ri-return-to-reference,
+.ri-fatiha-close, #romane .ri-memory-options button,
+#textFocusFullscreen, .ri-reader-font-controls button,
+#latin .audio-options > summary, #listen .audio-options > summary,
+#readerPicker > summary, #romanePicker > summary {
+  background: var(--ri-emerald-control) !important;
+  color: var(--gold) !important;
+  border-color: var(--ri-emerald-edge) !important;
+  box-shadow: var(--ri-emerald-glow);
+}
+.button.primary, .drawer-link[aria-current="page"] {
+  background: linear-gradient(135deg, #f8e2a2, #c99e43) !important;
+  color: #052419 !important;
+}
+.button:not(.primary):hover, .ri-ref-tile[aria-pressed="true"] {
+  background: var(--ri-emerald-active) !important;
+  border-color: var(--gold) !important;
+}
+select, input[type="number"], input[type="search"], input[type="text"],
+input[type="email"], input[type="password"], textarea, select option,
+#bosanski select {
+  background-color: #062b1e !important;
+  color: var(--ink) !important;
+  border-color: var(--ri-emerald-edge-soft) !important;
+}
+.reader-strip, .reader-controls, .reader-footer,
+.page :is(.reader-strip,.reader-controls,.reader-footer),
+#reader .reader-controls, #reader .reader-footer,
+#romane .reader-controls, #romane .reader-footer,
+.audio-heading, .audio-controls, .audio-options-panel, .audio-dock,
+.reader-picker-panel, .latin-picker, .ri-reader-font-controls,
+#romane .surah-title > .ri-surah-font-controls,
+#historija .ri-history-controls, .ri-fatiha-top {
+  background: var(--ri-emerald-bar) !important;
+  border-color: var(--ri-emerald-line) !important;
+}
+#bosanski .audio-layout, #bosanski .bosanski-focus, #bosanskiRolling,
+#bosanskiFocus.web-text-focus, #ri-history-frame, .audio-scroll {
+  background: var(--ri-emerald-reader) !important;
+  border-color: var(--ri-emerald-edge-soft) !important;
+}
+#bosanski .audio-heading, #bosanski .audio-options-panel,
+#bosanski .audio-controls { background: transparent !important; }
+.stepper { background: #052b1c; }
+.toggle:checked { background-color: #c9ab5d; }
+.ayah-number, .surah-row .number {
+  color: var(--gold);
+  border-color: var(--gold);
+}
+.arabic, .translation, .verse-content .romane-text,
+.verse-content .mlivo-text, #romane .romane-text, #romane .mlivo-text,
+#reader .ri-reading-latin, #romane .ri-reading-latin,
+#bosanskiText, .rolling-verse p[lang="bs"], .ri-fatiha-ar,
+.ri-fatiha-bs, .ri-fatiha-modal .ri-fatiha-romane,
+.ri-fatiha-modal .ri-fatiha-latin {
+  color: var(--ink) !important;
+  text-shadow: none !important;
+}
+.verse-ref, .small-label, .field > span, .refs summary,
+.reader-strip, .settings-heading, .home-ayah-ref, .save-verse {
+  color: var(--gold);
+}
+/* Keep the original ornamental separator and reading layout. */
+.verse:has(> .verse-content)::after {
+  background:
+    var(--ri-floral-divider) center / 216px 24px no-repeat,
+    linear-gradient(to right,
+      #d8b15f 0 calc(50% - 19px), transparent calc(50% - 19px) calc(50% + 19px),
+      #d8b15f calc(50% + 19px) 100%) center / 100% 1px no-repeat;
+}
+.verse.active { background: #f0cc751a; box-shadow: 0 0 0 7px #f0cc751a; }
+.surah-row, .setting-row, .rolling-verse, .sound-row {
+  border-bottom-color: #dbb96450;
+}
+/* Hadith and encyclopedia use their own original controls. */
+#hadisja-reader {
+  background: var(--ri-emerald-reader) !important;
+  color: var(--ink) !important;
+  border-color: var(--ri-emerald-edge) !important;
+  box-shadow: var(--ri-emerald-glow) !important;
+}
+#hadisja-reader .hj-text, #hadisja-reader .hj-lock,
+#hadisja-reader .hj-word-panel, #hadisja-reader .hj-word-result {
+  background: var(--ri-emerald-card) !important;
+  color: var(--ink) !important;
+  border-color: var(--ri-emerald-edge-soft) !important;
+}
+#hadisja-reader :is(button,input,select) {
+  background: var(--ri-emerald-control) !important;
+  border-color: var(--ri-emerald-edge-soft) !important;
+  color: var(--ink) !important;
+}
+#hadisja-reader :is(button.selected,button:hover,.hj-word-result:hover) {
+  background: var(--ri-emerald-active) !important;
+  border-color: var(--gold) !important;
+  color: var(--ink) !important;
+}
+#hadisja-reader :is(label,.hj-status,.hj-lock h3) { color: var(--gold); }
+#hadisja-reader :is(.hj-intro,.hj-credit,.hj-note,.hj-lock p,.hj-word-result small) { color: var(--muted); }
+/* Book reader, history and existing offline dialog. */
+#ri-history-frame article, html[data-ri-history-theme] #ri-history-frame article {
+  background: var(--ri-emerald-reader) !important;
+  color: var(--ink) !important;
+}
+#ri-history-frame .ri-book-note, html[data-ri-history-theme] #ri-history-frame .ri-book-note {
+  color: var(--muted) !important;
+}
+#ri-history-page > button { background: #062c1e; color: var(--ink); }
+#ri-history-page > button[aria-current="page"] { background: var(--ri-emerald-active); color: var(--gold); }
+#ri-flight-overlay { color: var(--ink) !important; }
+#ri-flight-box, #ri-flight-box .ri-flight-section {
+  background: var(--ri-emerald-reader) !important;
+  border-color: var(--ri-emerald-edge) !important;
+  color: var(--ink) !important;
+  box-shadow: var(--ri-emerald-glow);
+}
+#ri-flight-box :is(h2,h3,#ri-flight-status) { color: var(--gold) !important; }
+#ri-flight-box .ri-flight-muted { color: var(--muted) !important; }
+#ri-flight-box :is(.ri-flight-item,.ri-flight-verse) { border-bottom-color: var(--ri-emerald-line); }
+#ri-flight-box :is(button,select) {
+  background: var(--ri-emerald-control) !important;
+  color: var(--ink) !important;
+  border-color: var(--ri-emerald-edge-soft) !important;
+}
+#ri-flight-box .ri-flight-close { background: #685021 !important; }
+/* Login and standalone encyclopedia share this file. */
+body:has(#account-email), body:has(.app-top) {
+  background: var(--ri-emerald-page);
+}
+body:has(#account-email) article {
+  background: var(--ri-emerald-card);
+  color: var(--ink);
+  border-color: var(--ri-emerald-edge);
+  box-shadow: var(--ri-emerald-glow);
+}
+body:has(#account-email) .notice {
+  background: var(--ri-emerald-control);
+  border-color: var(--ri-emerald-edge-soft);
+}
+body:has(#account-email) .notice.error { border-color: #f0a5a5; }
+/* The existing Quran font buttons are anchored inside the title, not a new bar. */
+#romane .surah-title > .ri-surah-font-controls {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+
+/* ============================================================
+   ROMANO ISLAM — odobrena smaragdna tema za GitHub
+   2027-01-01. Samo boje, pozadine i sjaj; struktura ostaje ista.
+   ============================================================ */
+
+/* Fallback palette on each internal page (also works without :has()). */
+.page:not(.home), .ri-fatiha-panel, #ri-flight-box, #hadisja-reader {
+  --bg:#051a13;
+ --page:#071e16;
+ --ink:#f3eee1;
+ --gold:#dcc181;
+ --muted:#b6c4b8;
+ --ri-emerald-reader:
+  radial-gradient(ellipse at 0% 0%, #00733d87 0%, transparent 34%),
+  radial-gradient(ellipse at 100% 100%, #007c4390 0%, transparent 35%),
+  linear-gradient(145deg, #062c1e, #00150d 34%, #00160f 70%, #064129);
+ --ri-emerald-card: linear-gradient(135deg,#102f22,#071f16 55%,#143626);
+ --ri-emerald-control: linear-gradient(140deg,#16402c,#0a2319 55%,#153a29);
+ --ri-emerald-bar:linear-gradient(110deg,#133225,#091e15 55%,#112e21);
+ --ri-emerald-active:linear-gradient(135deg,#20533a,#16402d);
+ --ri-emerald-edge:#b5c8b47d;
+ --ri-emerald-edge-soft:#a8c2ad59;
+ --ri-emerald-line:#c6a76285;
+ --ri-emerald-glow:0 0 3px #8bc69b13;
+ --ri-emerald-frame:inset 0 0 0 1px #b1c9b65c;
+}
+
+/* Match the approved phone preview in the reader, including top bar and menu.
+   The original brighter home palette stays unchanged whenever home is active. */
+@supports selector(:has(*)) {
+  :root:has(#content > .page:not(.home):not([hidden])),
+  :root:has(#ri-flight-overlay:not([hidden])),
+  :root:has(#ri-fatiha-modal:not([hidden])),
+  :root:has(body > .app-top),
+  :root:has(#account-email) {
+    --bg:#051a13;
+ --page:#071e16;
+ --ink:#f3eee1;
+ --gold:#dcc181;
+ --muted:#b6c4b8;
+ --ri-emerald-reader:
+  radial-gradient(ellipse at 0% 0%, #00733d87 0%, transparent 34%),
+  radial-gradient(ellipse at 100% 100%, #007c4390 0%, transparent 35%),
+  linear-gradient(145deg, #062c1e, #00150d 34%, #00160f 70%, #064129);
+ --ri-emerald-card: linear-gradient(135deg,#102f22,#071f16 55%,#143626);
+ --ri-emerald-control: linear-gradient(140deg,#16402c,#0a2319 55%,#153a29);
+ --ri-emerald-bar:linear-gradient(110deg,#133225,#091e15 55%,#112e21);
+ --ri-emerald-active:linear-gradient(135deg,#20533a,#16402d);
+ --ri-emerald-edge:#b5c8b47d;
+ --ri-emerald-edge-soft:#a8c2ad59;
+ --ri-emerald-line:#c6a76285;
+ --ri-emerald-glow:0 0 3px #8bc69b13;
+ --ri-emerald-frame:inset 0 0 0 1px #b1c9b65c;
+  }
+}
+
+/* The exact approved cream text and reduced shadows. */
+#romane .surah-title, #romane .reader-controls, #romane .reader-footer,
+#romane .button, #romane .ri-reader-font-controls button {
+  box-shadow: none !important;
+}
+#romane .arabic, #romane .mlivo-text, #romane .romane-text {
+  color: #dcd8ce !important;
+  text-shadow: none !important;
+}
+
+/* Apply the same reading colour to the other existing readers.
+   Existing font family, font size, content, spacing and visibility stay intact. */
+.page:not(.home) .arabic,
+.page:not(.home) .translation,
+.page:not(.home) .romane-text,
+.page:not(.home) .mlivo-text,
+#reader .ri-reading-latin,
+#romane .ri-reading-latin,
+#bosanskiText,
+.rolling-verse p[lang="bs"],
+#hadisja-reader .hj-text,
+#hadisja-reader .hj-text p,
+#ri-history-frame article,
+html[data-ri-history-theme] #ri-history-frame article,
+.ri-fatiha-ar, .ri-fatiha-bs,
+.ri-fatiha-modal .ri-fatiha-romane,
+.ri-fatiha-modal .ri-fatiha-latin {
+  color: #dcd8ce !important;
+  text-shadow: none !important;
+}
