@@ -1,4 +1,4 @@
-const CACHE='romano-islam-app-standard-romane-central-data-v2-nav-palal-v3-logo-jezik';
+const CACHE='romano-islam-app-standard-romane-central-data-v2-nav-palal-v3-logo-jezik-independent';
 const FILES=["amendar.html", "assets/images/82ade00fad9013e0a06a1f62.png", "assets/images/97ef6bcbdd1d1604653715d9.png", "e_knjige.html", "ehli_bejt.html", "hadisja.html", "index.html", "manifest.webmanifest", "offline-sw.js", "readers/ar_latinica.html", "readers/bosanski.html", "readers/curani.html", "readers/korkut-reader.js", "readers/offline.html", "readers/pamtime.html", "readers/sar_te_citine.html", "readers/sun_curani.html", "steluibe.html", "taberi/historija.html", "tefsirja.html", "assets/romano-data.js", "assets/romano-book-reader.js", "hadisja-reader.js", "hadisja-style.css", "hadisja-knjiga.png", "", "datenschutz.html", "impressum.html", "izvori.html", "napomena-o-naslovima.html", "readers/historija.html", "assets/romano-pages.js", "assets/romano-design.css"];
 
 const NATIVE_ANDROID=new URL(self.registration.scope).origin==='https://appassets.androidplatform.net';
