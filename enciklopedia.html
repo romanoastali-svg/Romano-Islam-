@@ -31,8 +31,6 @@
 <script src="assets/romano-data.js" defer></script>
 <script src="assets/romano-vip-library.js" defer></script>
 <link rel="stylesheet" href="assets/romano-design.css">
-
-<style>body{font-family:system-ui,-apple-system,sans-serif;color:#f2eee3} h1,h2,.brand,.app-top strong{font-family:system-ui,-apple-system,sans-serif!important;font-weight:300!important;font-style:italic!important;color:#efd074!important} button,input,select,label{font-family:system-ui,-apple-system,sans-serif!important;color:#f2eee3!important}</style>
 </head>
 <body>
 <header class="app-top">
@@ -53,31 +51,31 @@
           <select id="enc-collection"><option>Enciklopedija hadisa</option></select>
         </div>
         <div>
-          <label for="enc-number">O broja kotar hadisja</label>
+          <label for="enc-number">Broj hadisa</label>
           <input id="enc-number" type="number" inputmode="numeric" min="1" step="1" disabled>
         </div>
       </div>
       <div class="hj-controls enc-topics">
         <div><label for="enc-topic">Tema</label><select id="enc-topic" disabled></select></div>
-        <div><label for="enc-chapter">O poglavlje</label><select id="enc-chapter" disabled></select></div>
+        <div><label for="enc-chapter">Poglavlje</label><select id="enc-chapter" disabled></select></div>
       </div>
       <div class="hj-langs" role="group" aria-label="Veličina slova">
-        <button id="enc-larger" type="button" aria-label="A+ Bajračer o slovja">A+</button>
-        <button id="enc-smaller" type="button" aria-label="A− Tiknjačer o slovja">A−</button>
+        <button id="enc-larger" type="button" aria-label="A+ Povećaj slova">A+</button>
+        <button id="enc-smaller" type="button" aria-label="A− Smanji slova">A−</button>
       </div>
       <p class="hj-status" id="enc-status" role="status" aria-live="polite">Učitavam enciklopediju iz Romano Islam Huba…</p>
       <div class="hj-nav">
         <button id="enc-prev" type="button" disabled>← Palal</button>
         <button id="enc-next" type="button" disabled>Anglal →</button>
       </div>
-      <article id="enc-text" class="hj-text" aria-label="O teksti hadisengo"></article>
+      <article id="enc-text" class="hj-text" aria-label="Tekst hadisa"></article>
       <div class="hj-controls enc-topics">
         <div>
-          <label for="enc-search">Rode · Rode po riječima</label>
+          <label for="enc-search">Rode · Pretraga po riječima</label>
           <input id="enc-search" type="search" disabled>
         </div>
         <div>
-          <label for="enc-results">Birin o hadisi</label>
+          <label for="enc-results">Izaberi hadis</label>
           <select id="enc-results" disabled></select>
         </div>
       </div>
@@ -153,7 +151,7 @@ function render() {
   previous.disabled = selected <= 0 || !matches.length;
   next.disabled = selected >= matches.length - 1;
   if (!matches.length) {
-    status.textContent = 'Nane Rezultati.';
+    status.textContent = 'Nema rezultata.';
     return;
   }
   choices.selectedIndex = selected;
@@ -175,7 +173,7 @@ function render() {
   const original = document.createElement('details');
   text(original, 'summary', 'Arapski tekst i objašnjenje');
   field(original, 'Naslov', row.title_ar, true);
-  field(original, 'O teksti hadisengo', row.hadith_text_ar, true);
+  field(original, 'Tekst hadisa', row.hadith_text_ar, true);
   field(original, 'Objašnjenje', row.explanation_ar, true);
   field(original, 'Pouke', row.benefits_ar, true);
   field(original, 'Ocjena predaje', row.grade_ar, true);
