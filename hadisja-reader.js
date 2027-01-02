@@ -108,7 +108,7 @@ function updateChapters(){
 }
 
 function sync(){num.max=String(max());num.value=String(state.number);const finder=$('hj-find-number');if(finder){finder.max=String(max());finder.value=String(state.number)}
- const badge=$('hj-total');if(badge)badge.textContent=index()?('Ukupno u arapskom izdanju: '+index().count+' · najviši broj: '+index().max):('Učitavanje numeracije zbirke…');
+ const badge=$('hj-total');if(badge){badge.style.whiteSpace='pre-line';badge.textContent=index()?('Ukupno u arapskom izdanju: '+index().count+' · najviši broj: '+index().max+'\nUkupno Izdanje ko Arspdki: '+index().count):('Učitavanje numeracije zbirke…');}
  $('hj-back').disabled=state.number<=1;$('hj-next').disabled=state.number>=max();
  updateChapters();
 }
@@ -321,6 +321,7 @@ const unlock = window.RomanoVipLibrary.action('hj-lang');
 unlock.id = 'hj-unlock';
 for (const node of document.querySelectorAll('.hj-intro, #hj-lock > p:not(.hj-note)')) {
   node.textContent = node.textContent.replace(/\b10\b/g, '20');
+  if (node.classList.contains('hj-intro')) node.style.whiteSpace = 'pre-line';
 }
 
 unlock.hidden = true;
