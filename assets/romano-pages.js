@@ -340,11 +340,10 @@ function riMountMenuAccount(accountUrl) {
       let data;try{data=JSON.parse($('appData').textContent)}catch{}
       function updateTitle(){const current=title.textContent||'1. El-Fatiha';const sura=Number($('romaneSurah')?.value)||1;nameText.textContent=current.replace(/^\d+\.\s*/,'');count.textContent=sura+' • '+(data?.counts?.[sura-1]||$('romaneCounter')?.textContent?.split(' ')[0]||'')+' ajeta';}
       new MutationObserver(updateTitle).observe(title,{childList:true,subtree:true});updateTitle();
-      const footer=page.querySelector('.reader-footer');if(footer){const save=el('button','button ri-show-save','Pamtin');save.type='button';save.setAttribute('aria-label','Pamtin o Ajetja');const saveArt=image('navsave');save.prepend(saveArt);const saveText=el('span','','Pamtin');save.replaceChildren(saveArt,saveText);footer.insertBefore(save,footer.lastElementChild);
-        function currentKey(){const top=body.getBoundingClientRect().top;const card=[...verses.querySelectorAll('article.verse')].find(x=>x.getBoundingClientRect().bottom>top+12);const match=card?.id?.match(/^romane-(\d+)-(\d+)$/);return match?match[1]+':'+match[2]:null;}
-        function updateSave(){const key=currentKey();const state=key?window.riAutoMemory?.status(key):null;const yes=!!state?.saved;saveText.textContent=yes?'Pamtime':'Pamtin';save.setAttribute('aria-pressed',String(yes));save.disabled=!state?.enabled;}
-        save.onclick=()=>{const key=currentKey();if(key)window.riAutoMemory?.save(key,true);updateSave();};
-        body.addEventListener('scroll',updateSave,{passive:true});document.addEventListener('ri-auto-memory-change',updateSave);new MutationObserver(updateSave).observe(verses,{childList:true,subtree:true});updateSave();
+      const footer=page.querySelector('.reader-footer');if(footer){
+        const search=el('button','button ri-show-save','Rode o lafi');search.type='button';search.setAttribute('aria-label','Rode o lafi');
+        search.replaceChildren(image('navsearch'),el('span','','Rode o lafi'));footer.insertBefore(search,footer.lastElementChild);
+        search.onclick=()=>{const dialog=$('verseSearch');if(!dialog)return;if(!dialog.open)dialog.showModal();$('verseSearchInput')?.focus();};
       }
       function paint(){document.body.classList.toggle('ri-reading-active',!page.hidden&&location.hash==='#romane');}paint();window.addEventListener('hashchange',()=>setTimeout(paint,0));new MutationObserver(paint).observe(page,{attributes:true,attributeFilter:['hidden']});
     }
