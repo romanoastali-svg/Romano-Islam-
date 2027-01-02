@@ -334,7 +334,7 @@ initInput();
 // Tekstualna pretraga samo unutar izabrane zbirke i jezika.
 const searchPanel=document.createElement('section');
 searchPanel.id='hj-word-panel';searchPanel.className='hj-word-panel';
-const searchLabel=document.createElement('label');searchLabel.htmlFor='hj-word-input';searchLabel.textContent='Rode o lafja — riječ ili rečenica';
+const searchLabel=document.createElement('label');searchLabel.htmlFor='hj-word-input';searchLabel.textContent='Rode o lafja — Lafi ili rečenica';
 const searchForm=document.createElement('form');searchForm.id='hj-word-form';searchForm.className='hj-word-form';
 const searchInput=document.createElement('input');searchInput.id='hj-word-input';searchInput.type='search';searchInput.required=true;searchInput.autocomplete='off';searchInput.placeholder='Traži u tekstu hadisa';
 const searchButton=document.createElement('button');searchButton.type='submit';searchButton.textContent='Rode o lafja';
@@ -421,7 +421,7 @@ searchForm.addEventListener('submit',async event=>{
    displayCount=30;
    searchStatus.textContent=matches.length
      ?'Pronađeno: '+matches.length+' · Odaberi hadis iz rezultata.'
-     :'Nije pronađen hadis za taj izraz u izabranoj zbirci i jeziku.';
+     :'Nane Rezultati';
    showSearchResults();
  }catch(error){
    if(id===requestId)searchStatus.textContent='Pretraga trenutno nije dostupna. Provjeri internet ili podatke za taj jezik.';
@@ -437,7 +437,7 @@ window.HADISJA_OTVORI_PRETRAGU=()=>{
 
 const control=num.closest('div');if(control&&!$('hj-total')){const total=document.createElement('div');total.id='hj-total';total.className='hj-total';total.setAttribute('aria-live','polite');control.appendChild(total)}
 // Chapters are optional and appear after the original book/index metadata is loaded.
-const bookWrap=sel.closest('div');if(bookWrap&&!$('hj-chapter')){const wrapper=document.createElement('div');wrapper.className='hj-chapter-wrap';const label=document.createElement('label');label.htmlFor='hj-chapter';label.textContent='Poglavlja (ako su navedena u izvoru)';const select=document.createElement('select');select.id='hj-chapter';const opt=document.createElement('option');opt.value='';opt.textContent='Sva poglavlja';select.appendChild(opt);select.addEventListener('change',()=>{if(select.value)jump(select.value)});wrapper.append(label,select);bookWrap.appendChild(wrapper)}
+const bookWrap=sel.closest('div');if(bookWrap&&!$('hj-chapter')){const wrapper=document.createElement('div');wrapper.className='hj-chapter-wrap';const label=document.createElement('label');label.htmlFor='hj-chapter';label.textContent='O poglavlje (ako su navedena u izvoru)';const select=document.createElement('select');select.id='hj-chapter';const opt=document.createElement('option');opt.value='';opt.textContent='Sva poglavlja';select.appendChild(opt);select.addEventListener('change',()=>{if(select.value)jump(select.value)});wrapper.append(label,select);bookWrap.appendChild(wrapper)}
 sync();render();loadIndex(state.book);loadChapters(state.lang,state.book);
 
 })();
