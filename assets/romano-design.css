@@ -574,3 +574,72 @@ body.ri-home-active .ri-show-nav{display:grid}#app.menu-open .ri-show-nav{displa
 #romane.ri-reference-reader .ri-show-back{left:10px;top:12px}
 #romane.ri-reference-reader .ri-show-save{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}#romane.ri-reference-reader .ri-show-save img{width:19px;height:20px}
 #romane.ri-reference-reader .ri-show-save[aria-pressed=true]{color:#ffe7a2!important}#romane.ri-reference-reader .reader-footer button:disabled{opacity:.45}
+
+/* ROMANO ISLAM — interface heading style from the approved home screen.
+   Do not change article/verse typography, background, or font-size controls. */
+.topbar .brand, .app-top > strong, .ri-login-back + header .brand {
+  font-family: system-ui,-apple-system,sans-serif !important;
+  font-style: italic !important;
+  font-weight: 300 !important;
+  letter-spacing: .10em !important;
+  font-size: clamp(13px,3.8vw,22px) !important;
+  line-height: 1.2 !important;
+  white-space: normal;
+  color: #f6e47c !important;
+  -webkit-text-fill-color: #f6e47c !important;
+}
+.page:not(.home) > .page-heading,
+#hadis .hadisja-book-heading > .page-heading,
+#historija #history-landing-title, #historija .ri-history-heading h2,
+#audioPageTitle, .page-title > h1,
+main > article[aria-labelledby="title"] > #title, #amendar h2, #podrska .ri-support-title {
+  font-family: system-ui,-apple-system,sans-serif !important;
+  font-style: italic !important;
+  font-weight: 300 !important;
+  font-size: clamp(20px,5.8vw,32px) !important;
+  line-height: 1.25 !important;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  color: #f6e47c !important;
+  -webkit-text-fill-color: #f6e47c !important;
+  text-shadow: none !important;
+}
+@supports ((background-clip:text) or (-webkit-background-clip:text)) {
+  .topbar .brand, .app-top > strong, .ri-login-back + header .brand,
+  .page:not(.home) > .page-heading,
+  #hadis .hadisja-book-heading > .page-heading,
+  #historija #history-landing-title, #historija .ri-history-heading h2,
+  #audioPageTitle, .page-title > h1,
+  main > article[aria-labelledby="title"] > #title, #amendar h2, #podrska .ri-support-title {
+    background-image: linear-gradient(180deg,#f7ed97 0%,#f6e47c 48%,#f0ce56 100%) !important;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent !important;
+  }
+}
+/* Form captions and hadith introduction only; body text stays untouched. */
+#hadisja-reader label, #hadisja-reader .hj-intro {
+  font-family: system-ui,-apple-system,sans-serif !important;
+  font-weight: 400;
+  font-style: normal;
+  color: #f2eee3 !important;
+  overflow-wrap: anywhere;
+}
+#hadisja-reader .hj-intro { font-size: clamp(13px,3.6vw,18px) !important; line-height: 1.5; }
+#hadisja-reader .hj-controls > div { min-width: 0; }
+#hadisja-reader .hj-controls select { max-width: 100%; }
+#hadisja-reader .hj-controls label { white-space: normal; }
+/* Same Palal arrow as the original reader, including standalone routes. */
+a.ri-palal-back, a.ri-login-back {
+  display:flex !important; flex-direction:column !important;
+  align-items:center !important; justify-content:center !important;
+  gap:0 !important; width:44px !important; height:44px !important;
+  min-width:40px !important; min-height:44px !important;
+  border:0 !important; padding:0 !important; background:transparent !important;
+  box-shadow:none !important; color:var(--ri-show-gold,#efd074) !important;
+  text-decoration:none !important; line-height:1 !important;
+}
+a.ri-palal-back b, a.ri-login-back b {font:400 27px/1 system-ui,sans-serif !important;color:inherit !important}
+a.ri-palal-back small, a.ri-login-back small {font:500 11px/1.2 system-ui,sans-serif !important;color:inherit !important}
+/* The library already has the header Palal. Hide only the identical home link. */
+html[data-ri-history-library] #historija #history-home {display:none !important}

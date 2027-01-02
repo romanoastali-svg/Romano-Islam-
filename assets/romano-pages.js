@@ -93,7 +93,7 @@ function updateOutputs(){for(const doc of documents.keys())for(const output of d
 function makeBar(doc,root){
  if(root.id==='listen'||root.classList.contains('ri-fatiha-modal')||root.querySelector(':scope > .ri-reader-font-controls'))return;
  const bar=doc.createElement('div');bar.className='ri-reader-font-controls';bar.setAttribute('role','group');bar.setAttribute('aria-label','Veličina slova');
- for(const [label,title,action]of [['A−','Smanji slova',()=>set(percent-10)],['A','Vrati veličinu slova',()=>set(100)],['A+','Povećaj slova',()=>set(percent+10)]]){const button=doc.createElement('button');button.type='button';button.textContent=label;button.setAttribute('aria-label',title);button.onclick=action;bar.append(button)}
+ for(const [label,title,action]of [['A−','Tiknjačer o slovja',()=>set(percent-10)],['A','Vrati veličinu slova',()=>set(100)],['A+','Bajračer o slovja',()=>set(percent+10)]]){const button=doc.createElement('button');button.type='button';button.textContent=label;button.setAttribute('aria-label',title);button.onclick=action;bar.append(button)}
  const output=doc.createElement('output');output.setAttribute('aria-live','polite');output.textContent=percent+'%';bar.append(output);
  const strip=root.querySelector(':scope > .reader-strip');if(strip)strip.after(bar);else root.prepend(bar);
 }
@@ -147,15 +147,15 @@ function riMountMenuAccount(accountUrl) {
     link.replaceChildren(label);
 
     const card = document.createElement('section');
-    card.setAttribute('aria-label', 'Moj račun');
+    card.setAttribute('aria-label', 'Mo Racuni');
     card.style.cssText = 'padding:10px 12px;color:inherit;overflow-wrap:anywhere';
     const summary = document.createElement('strong');
-    summary.textContent = 'Prijavljen/a si';
+    summary.textContent = 'Prijavimo ijan';
     const identity = document.createElement('div');
     identity.style.margin = '3px 0 7px';
     const logOut = document.createElement('button');
     logOut.type = 'button';
-    logOut.textContent = 'Izloguj se';
+    logOut.textContent = 'Odjavin tu';
     logOut.style.cssText = 'font:inherit;padding:6px 10px;min-height:40px;color:inherit;background:transparent;border:1px solid currentColor;border-radius:6px;cursor:pointer';
     const status = document.createElement('div');
     status.setAttribute('role', 'status');
@@ -278,16 +278,16 @@ function riMountMenuAccount(accountUrl) {
       const nav=el('nav','ri-show-nav');nav.setAttribute('aria-label','Glavno meni');
       function navLink(artName,label,path,active=false){const a=el('a',active?'ri-show-selected':'');a.href=routeHref(path);a.append(image(artName),el('span','',label)); if(active)a.setAttribute('aria-current','page');return a;}
       nav.append(navLink('navhome',paths.get('index.html')?.label||'Angluni Strana','index.html',true));
-      const searchBtn=el('button','','');searchBtn.type='button';searchBtn.append(image('navsearch'),el('span','','Pretraga'));nav.append(searchBtn);
+      const searchBtn=el('button','','');searchBtn.type='button';searchBtn.append(image('navsearch'),el('span','','Rode'));nav.append(searchBtn);
       nav.append(navLink('navsave',paths.get('readers/pamtime.html')?.label||'Pamtime Ajetja','readers/pamtime.html'),navLink('navsettings',paths.get('steluibe.html')?.label||'Šteluibe','steluibe.html'));
       app.append(nav);
       const overlay=el('div','ri-show-search-overlay');overlay.hidden=true;overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-labelledby','ri-show-search-title');
-      const panel=el('section','ri-show-search-panel');const heading=el('div','ri-search-head');const close=el('button','ri-search-close','←');close.type='button';close.setAttribute('aria-label','Zatvori pretragu');const h=el('h2','','Pretraga');h.id='ri-show-search-title';heading.append(close,h);const area=el('div','ri-show-searchbody');const form=el('form');const label=el('label','','Pretraži Kur’an · Romane, Bosanski, arapski, latinica');label.htmlFor='ri-show-query';const line=el('div');const query=el('input');query.id='ri-show-query';query.type='search';query.placeholder='Riječ ili 2:255';query.required=true;const submit=el('button','','Pretraži');submit.type='submit';line.append(query,submit);form.append(label,line);const status=el('p','note');status.setAttribute('role','status');const results=el('div','ri-show-results');area.append(form,status,results);panel.append(heading,area);overlay.append(panel);app.append(overlay);
+      const panel=el('section','ri-show-search-panel');const heading=el('div','ri-search-head');const close=el('button','ri-search-close','←');close.type='button';close.setAttribute('aria-label','Phand o rode');const h=el('h2','','Rode');h.id='ri-show-search-title';heading.append(close,h);const area=el('div','ri-show-searchbody');const form=el('form');const label=el('label','','Rode ano Kur’ani · Romane, Bosanski, arapski, latinica');label.htmlFor='ri-show-query';const line=el('div');const query=el('input');query.id='ri-show-query';query.type='search';query.placeholder='Lafi ili 2:255';query.required=true;const submit=el('button','','Rode');submit.type='submit';line.append(query,submit);form.append(label,line);const status=el('p','note');status.setAttribute('role','status');const results=el('div','ri-show-results');area.append(form,status,results);panel.append(heading,area);overlay.append(panel);app.append(overlay);
       function hideSearch(){overlay.hidden=true;searchBtn.focus();}close.onclick=hideSearch;searchBtn.onclick=()=>{overlay.hidden=false;query.focus()};overlay.addEventListener('keydown',e=>{if(e.key==='Escape')hideSearch()});
       let quranPromise;
       function loadQuran(){return quranPromise||=(async()=>{const snapshot=await RomanoData.catalog();const find=path=>snapshot.data.books.find(b=>b.path===path);const entry=find('curani/kuranski-tekst.json');if(!entry)throw Error('Katalog Kur’ana nije dostupan.');const book=await RomanoData.book(entry,snapshot.source);const data={...book.datasets.osnova,romane:{...(book.datasets.osnova.romane||{}),...(book.datasets['citac-1']?.romane||{}),...(book.datasets['citac-2']?.romane||{})}};const extra=find('curani/izvor-romane-prevod-cf9efe1e51965eaafe.json');if(extra)try{const source=await RomanoData.book(extra,snapshot.source);for(const [s,verses] of Object.entries(source.datasets.sadrzaj||{}))for(const [a,text]of Object.entries(verses||{}))if(typeof text==='string')data.romane[s+':'+a]=text;}catch{}return data})().catch(err=>{quranPromise=null;throw err});}
       const fold=v=>String(v||'').toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u064b-\u065f]/g,'');let ticket=0;
-      form.onsubmit=async e=>{e.preventDefault();const q=fold(query.value.trim());if(!q)return;const my=++ticket;submit.disabled=true;status.textContent='Učitavanje…';results.replaceChildren();try{const d=await loadQuran();if(my!==ticket)return;const exact=/^\d{1,3}:\d{1,3}$/.test(q);const rows=Object.keys(d.arabic||{}).filter(k=>exact?k===q:[d.arabic[k],d.mlivo[k],d.romane[k],d.pronunciations[k]].some(t=>fold(t).includes(q)));status.textContent=rows.length+' rezultata'+(rows.length>100?' · prikazano 100':'');for(const k of rows.slice(0,100)){const [s,a]=k.split(':').map(Number);const result=el('a','ri-show-result');result.href=routeHref('readers/curani.html');result.append(el('strong','',d.names[s-1]+' · '+k),document.createTextNode(d.mlivo[k]||d.romane[k]||d.arabic[k]));result.addEventListener('click',()=>{try{sessionStorage.setItem('ri-module-reader-target',JSON.stringify({surah:s,ayah:a}));}catch{}});results.append(result);}}catch(error){if(my===ticket)status.textContent='Sadržaj nije dostupan. Provjeri internet i pokušaj ponovo.';}finally{if(my===ticket)submit.disabled=false;}};
+      form.onsubmit=async e=>{e.preventDefault();const q=fold(query.value.trim());if(!q)return;const my=++ticket;submit.disabled=true;status.textContent='Učitavanje…';results.replaceChildren();try{const d=await loadQuran();if(my!==ticket)return;const exact=/^\d{1,3}:\d{1,3}$/.test(q);const rows=Object.keys(d.arabic||{}).filter(k=>exact?k===q:[d.arabic[k],d.mlivo[k],d.romane[k],d.pronunciations[k]].some(t=>fold(t).includes(q)));status.textContent=rows.length?(rows.length+' Rezultati'+(rows.length>100?' · prikazano 100':'')):'Nane Rezultati';for(const k of rows.slice(0,100)){const [s,a]=k.split(':').map(Number);const result=el('a','ri-show-result');result.href=routeHref('readers/curani.html');result.append(el('strong','',d.names[s-1]+' · '+k),document.createTextNode(d.mlivo[k]||d.romane[k]||d.arabic[k]));result.addEventListener('click',()=>{try{sessionStorage.setItem('ri-module-reader-target',JSON.stringify({surah:s,ayah:a}));}catch{}});results.append(result);}}catch(error){if(my===ticket)status.textContent='Sadržaj nije dostupan. Provjeri internet i pokušaj ponovo.';}finally{if(my===ticket)submit.disabled=false;}};
       function paint(){const visible=!page.hidden&&(location.hash===''||location.hash==='#home');document.body.classList.toggle('ri-home-active',visible);if(!visible)overlay.hidden=true;}
       paint();window.addEventListener('hashchange',()=>setTimeout(paint,0));new MutationObserver(paint).observe(page,{attributes:true,attributeFilter:['hidden']});
     }
@@ -340,9 +340,9 @@ function riMountMenuAccount(accountUrl) {
       let data;try{data=JSON.parse($('appData').textContent)}catch{}
       function updateTitle(){const current=title.textContent||'1. El-Fatiha';const sura=Number($('romaneSurah')?.value)||1;nameText.textContent=current.replace(/^\d+\.\s*/,'');count.textContent=sura+' • '+(data?.counts?.[sura-1]||$('romaneCounter')?.textContent?.split(' ')[0]||'')+' ajeta';}
       new MutationObserver(updateTitle).observe(title,{childList:true,subtree:true});updateTitle();
-      const footer=page.querySelector('.reader-footer');if(footer){const save=el('button','button ri-show-save','Sačuvaj');save.type='button';save.setAttribute('aria-label','Sačuvaj trenutni ajet');const saveArt=image('navsave');save.prepend(saveArt);const saveText=el('span','','Sačuvaj');save.replaceChildren(saveArt,saveText);footer.insertBefore(save,footer.lastElementChild);
+      const footer=page.querySelector('.reader-footer');if(footer){const save=el('button','button ri-show-save','Pamtin');save.type='button';save.setAttribute('aria-label','Pamtin o Ajetja');const saveArt=image('navsave');save.prepend(saveArt);const saveText=el('span','','Pamtin');save.replaceChildren(saveArt,saveText);footer.insertBefore(save,footer.lastElementChild);
         function currentKey(){const top=body.getBoundingClientRect().top;const card=[...verses.querySelectorAll('article.verse')].find(x=>x.getBoundingClientRect().bottom>top+12);const match=card?.id?.match(/^romane-(\d+)-(\d+)$/);return match?match[1]+':'+match[2]:null;}
-        function updateSave(){const key=currentKey();const state=key?window.riAutoMemory?.status(key):null;const yes=!!state?.saved;saveText.textContent=yes?'Sačuvano':'Sačuvaj';save.setAttribute('aria-pressed',String(yes));save.disabled=!state?.enabled;}
+        function updateSave(){const key=currentKey();const state=key?window.riAutoMemory?.status(key):null;const yes=!!state?.saved;saveText.textContent=yes?'Pamtime':'Pamtin';save.setAttribute('aria-pressed',String(yes));save.disabled=!state?.enabled;}
         save.onclick=()=>{const key=currentKey();if(key)window.riAutoMemory?.save(key,true);updateSave();};
         body.addEventListener('scroll',updateSave,{passive:true});document.addEventListener('ri-auto-memory-change',updateSave);new MutationObserver(updateSave).observe(verses,{childList:true,subtree:true});updateSave();
       }

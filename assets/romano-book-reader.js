@@ -35,11 +35,23 @@ function protectReaderText(element) {
   const params = new URLSearchParams(location.search);
   const requestedSection = params.get('section') || (params.get('book')?.startsWith('el-egani-') ? 'historia' : 'tabari');
   if (requestedSection === 'tabari' || requestedSection === 'historia') {
-    const back = document.createElement('a');
-    back.textContent = '← Palal';
-    back.href = 'taberi/historija.html#historija';
-    back.className = 'history-book';
-    document.querySelector('.ri-history-controls').prepend(back);
+    // Use the existing header Back control for the return to the book library.
+    // Keep an ordinary link only as a fallback on templates without that control.
+    const headerBack = $('menuToggle');
+    if (headerBack && headerBack.classList.contains('ri-palal-back')) {
+      headerBack.setAttribute('aria-label', 'Palal – Historia');
+      headerBack.addEventListener('click', event => {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        location.assign(new URL('taberi/historija.html#historija', document.baseURI).href);
+      }, true);
+    } else {
+      const back = document.createElement('a');
+      back.textContent = '← Palal';
+      back.href = 'taberi/historija.html#historija';
+      back.className = 'history-book';
+      document.querySelector('.ri-history-controls').prepend(back);
+    }
   }
   const storage = {
     get(key) { try { return localStorage.getItem(key); } catch { return null; } },
@@ -198,7 +210,7 @@ function protectReaderText(element) {
         pages = data.pages;
       }
       const last = pages.at(-1).number;
-      $('ri-history-contents').querySelector('summary').textContent = 'Sadržaj · ' + pages[0].number + '–' + last;
+      $('ri-history-contents').querySelector('summary').textContent = 'Sadrzaj · ' + pages[0].number + '–' + last;
       pages.forEach((page, i) => {
         if (page.title || i === 0) {
           const item = button(page.title || 'Stranica ' + page.number, () => {
@@ -259,7 +271,7 @@ function protectReaderText(element) {
         break;
       }
     });
-    if (!search.childElementCount) search.textContent = 'Nema rezultata.';
+    if (!search.childElementCount) search.textContent = 'Nane Rezultati';
   };
 
   message('Učitavanje kataloga…');
