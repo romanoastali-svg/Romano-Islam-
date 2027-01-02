@@ -394,6 +394,38 @@ function riMountMenuAccount(accountUrl) {
     return markup.replace("translation=language==='rom'?D.romane[m.key]:ed?(D.mlivo)[m.key]:null;","translation=language==='rom'?D.romane[m.key]:ed==='korkut'?(m.text||window.riKorkutText?.(m.key)||''):ed?(D.mlivo)[m.key]:null;").replace("language==='rom'?'Romane':translationNames[ed]||'Bosanski · ranija oznaka, prevodilac nije zabilježen'","language==='rom'?'Romane':ed==='korkut'?'Besim Korkut':translationNames[ed]||'Bosanski · ranija oznaka, prevodilac nije zabilježen'").replace("open.onclick=()=>{if(language==='rom'){renderRomane(s,a);location.hash='romane';}else{if(ed){edition=ed;settings.readerCompare=false;}renderReader(s,a);location.hash='reader';}};","open.onclick=()=>{if(language==='rom'||ed==='mlivo'||ed==='korkut'){try{const prior=JSON.parse(localStorage.getItem('ri-reader-languages-v1')||'{}')||{};localStorage.setItem('ri-reader-languages-v1',JSON.stringify({romaneArabic:typeof prior.romaneArabic==='boolean'?prior.romaneArabic:true,romaneLatin:typeof prior.romaneLatin==='boolean'?prior.romaneLatin:false,romaneTranslation:language==='rom',romaneBosnian:language==='bs'&&ed==='mlivo',romaneKorkut:language==='bs'&&ed==='korkut'}));sessionStorage.setItem('ri-module-reader-target',JSON.stringify({surah:s,ayah:a}));}catch{}location.assign(new URL('readers/curani.html#romane',document.baseURI).href);return;}renderReader(s,a);location.hash='reader';};").replace(/<\/head>/i,"<style id=\"ri-auto-memory-style\">#romane .ri-memory-auto{display:inline-flex!important;align-items:center!important;gap:5px!important;cursor:pointer!important;margin-left:auto!important;padding:8px!important;border:1px solid #b59752!important;border-radius:8px!important;background:transparent!important;color:var(--gold,#e1c47f)!important;white-space:nowrap}#romane .ri-memory-auto[aria-pressed=\"true\"] svg{fill:currentColor}#romane .ri-memory-auto svg{flex:none}</style>"+'</head>');
   }
 
+
+  // Rubric presentation only. The heading and Back targets already belong
+  // to the current page; remove only known identical copies.
+  function withRubricPresentation(markup, page) {
+    if (page.portal) return markup;
+    markup = markup.replace(
+      /(<section\b[^>]*\bid="(?:eknjige|ehlibejt)"[^>]*>\s*<h2 class="page-heading">)([^<]*)(<\/h2>\s*<div class="section-pad">\s*)<h3>\2<\/h3>/g,
+      '$1$2$3'
+    );
+    if (markup.includes('id="menuToggle"') && markup.includes('class="menu-button ri-palal-back"')) {
+      // Both controls return to the same Home route.
+      markup = markup.replace(/<a class="button ri-support-back" href="#home">[^<]*<\/a>/g, '');
+      markup = markup.replace(/<a id="history-home" href="index\.html#home"[^>]*>[^<]*<\/a>/g, '');
+    }
+    const arrow = '<b aria-hidden="true">←</b><small>Palal</small>';
+    // Keep the original close handler on the offline rubric.
+    markup = markup.replace(
+      /(<button\b[^>]*class="ri-flight-close"[^>]*\bid="ri-flight-close"[^>]*>)[^<]*(<\/button>)/g,
+      (_, open, close) => open.replace('class="ri-flight-close"', 'class="ri-flight-close ri-palal-back"') + arrow + close
+    );
+    // The standalone sources/licences pages use a plain main element.
+    if (page.section === 'izvori' && !markup.includes('id="menuToggle"') && !markup.includes('class="ri-palal-back"')) {
+      markup = markup.replace('<main>', '<main><a class="ri-palal-back" href="index.html#home" aria-label="Palal – Angluni Strana">' + arrow + '</a>');
+    }
+    // Some releases already contain the home presentation script in their
+    // template. Update the existing search-close markup, never its handler.
+    return markup.replace(
+      "const close=el('button','ri-search-close','←');",
+      "const close=el('button','ri-search-close');close.append(el('b','','←'),el('small','','Palal'));close.firstChild.setAttribute('aria-hidden','true');"
+    );
+  }
+
   async function render(page) {
     const snapshot = await RomanoData.catalog();
     const available = new Map(snapshot.data.books.filter(entry => entry.kind === 'page-content')
@@ -412,7 +444,7 @@ function riMountMenuAccount(accountUrl) {
       return escapeJSON(type === 'q' ? JSON.stringify(value) : type === 'm' ? {...map.osnova, ...value} : value);
     });
     const styled = html.replace(/<\/head>/i, designLink + '</head>');
-    return withReferenceDesign(withRequestedCorrections(withPalalBack(withMenuAccount(withFontControls(await renderMenu(styled, snapshot))), page),page), snapshot, page);
+    return withRubricPresentation(await withReferenceDesign(withRequestedCorrections(withPalalBack(withMenuAccount(withFontControls(await renderMenu(styled, snapshot))), page),page), snapshot, page), page);
   }
 
   async function expand(source) {

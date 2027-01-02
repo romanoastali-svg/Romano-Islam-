@@ -663,3 +663,81 @@ a.ri-palal-back b, a.ri-login-back b {font:400 27px/1 system-ui,sans-serif !impo
 a.ri-palal-back small, a.ri-login-back small {font:500 11px/1.2 system-ui,sans-serif !important;color:inherit !important}
 /* The library already has the header Palal. Hide only the identical home link. */
 html[data-ri-history-library] #historija #history-home {display:none !important}
+
+
+/* ROMANO ISLAM — all rubric titles: only font, weight, style and heading paint.
+   Do not change sizes, reading text, logo, tiles, or functionality. */
+html body .topbar > .brand,
+html body .app-top > strong,
+html body main > header > .brand,
+#home .hero > .design-title,
+#home.ri-reference-home .ri-show-brand > div,
+.page .page-heading,
+#hadis .hadisja-book-heading > .page-heading,
+#amendar .about > h2,
+#podrska .ri-support-title,
+#historija #history-landing-title,
+#historija .ri-history-heading > h2,
+#audioPageTitle,
+#romaneTitle,
+#readerTitle,
+#romane.ri-reference-reader .ri-show-reader-name > span,
+#ri-flight-title,
+.ri-show-search-overlay .ri-search-head > h2,
+html body .page-title > h1,
+html body main > article[aria-labelledby="title"] > #title,
+html body main > h1 {
+  font-family: Georgia, "Times New Roman", serif !important;
+  font-weight: 700 !important;
+  font-style: normal !important;
+  color: #e8c879 !important;
+  -webkit-text-fill-color: #e8c879 !important;
+  text-shadow: none !important;
+}
+@supports ((background-clip:text) or (-webkit-background-clip:text)) {
+html body .topbar > .brand,
+html body .app-top > strong,
+html body main > header > .brand,
+#home .hero > .design-title,
+#home.ri-reference-home .ri-show-brand > div,
+.page .page-heading,
+#hadis .hadisja-book-heading > .page-heading,
+#amendar .about > h2,
+#podrska .ri-support-title,
+#historija #history-landing-title,
+#historija .ri-history-heading > h2,
+#audioPageTitle,
+#romaneTitle,
+#readerTitle,
+#romane.ri-reference-reader .ri-show-reader-name > span,
+#ri-flight-title,
+.ri-show-search-overlay .ri-search-head > h2,
+html body .page-title > h1,
+html body main > article[aria-labelledby="title"] > #title,
+html body main > h1 {
+    background-image: var(--ri-title-two-tone) !important;
+    background-clip: text !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+  }
+}
+
+/* The same existing Palal control in search and offline rubrics.
+   Navigation targets, close actions and content are unchanged. */
+#ri-flight-close.ri-palal-back, .ri-search-head > .ri-search-close,
+main > a.ri-palal-back {
+  display:flex !important; flex-direction:column !important;
+  align-items:center !important; justify-content:center !important;
+  gap:0 !important; width:44px !important; height:44px !important;
+  min-width:40px !important; min-height:44px !important;
+  padding:0 !important; border:0 !important; border-radius:0 !important;
+  background:transparent !important; box-shadow:none !important;
+  color:var(--ri-show-gold,#efd074) !important;
+  line-height:1 !important; text-decoration:none !important;
+}
+#ri-flight-close.ri-palal-back b, .ri-search-head > .ri-search-close b,
+main > a.ri-palal-back b {font:400 27px/1 system-ui,sans-serif !important;color:inherit !important}
+#ri-flight-close.ri-palal-back small, .ri-search-head > .ri-search-close small,
+main > a.ri-palal-back small {font:500 11px/1.2 system-ui,sans-serif !important;color:inherit !important}
+/* Back belongs on the left in the offline panel too. */
+#ri-flight-box #ri-flight-close.ri-palal-back {float:left !important}
