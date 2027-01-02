@@ -575,33 +575,33 @@ body.ri-home-active .ri-show-nav{display:grid}#app.menu-open .ri-show-nav{displa
 #romane.ri-reference-reader .ri-show-save{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}#romane.ri-reference-reader .ri-show-save img{width:19px;height:20px}
 #romane.ri-reference-reader .ri-show-save[aria-pressed=true]{color:#ffe7a2!important}#romane.ri-reference-reader .reader-footer button:disabled{opacity:.45}
 
-/* ROMANO ISLAM — interface heading style from the approved home screen.
+/* ROMANO ISLAM — approved upright serif headings in cream and gold.
    Do not change article/verse typography, background, or font-size controls. */
 .topbar .brand, .app-top > strong, .ri-login-back + header .brand {
-  font-family: system-ui,-apple-system,sans-serif !important;
-  font-style: italic !important;
-  font-weight: 300 !important;
+  font-family: Georgia,"Times New Roman",serif !important;
+  font-style: normal !important;
+  font-weight: 700 !important;
   letter-spacing: .10em !important;
   font-size: clamp(13px,3.8vw,22px) !important;
   line-height: 1.2 !important;
   white-space: normal;
-  color: #f6e47c !important;
-  -webkit-text-fill-color: #f6e47c !important;
+  color: #e8c879 !important;
+  -webkit-text-fill-color: #e8c879 !important;
 }
 .page:not(.home) > .page-heading,
 #hadis .hadisja-book-heading > .page-heading,
 #historija #history-landing-title, #historija .ri-history-heading h2,
 #audioPageTitle, .page-title > h1,
 main > article[aria-labelledby="title"] > #title, #amendar h2, #podrska .ri-support-title {
-  font-family: system-ui,-apple-system,sans-serif !important;
-  font-style: italic !important;
-  font-weight: 300 !important;
+  font-family: Georgia,"Times New Roman",serif !important;
+  font-style: normal !important;
+  font-weight: 700 !important;
   font-size: clamp(20px,5.8vw,32px) !important;
   line-height: 1.25 !important;
   max-width: 100%;
   overflow-wrap: anywhere;
-  color: #f6e47c !important;
-  -webkit-text-fill-color: #f6e47c !important;
+  color: #e8c879 !important;
+  -webkit-text-fill-color: #e8c879 !important;
   text-shadow: none !important;
 }
 @supports ((background-clip:text) or (-webkit-background-clip:text)) {
@@ -611,9 +611,29 @@ main > article[aria-labelledby="title"] > #title, #amendar h2, #podrska .ri-supp
   #historija #history-landing-title, #historija .ri-history-heading h2,
   #audioPageTitle, .page-title > h1,
   main > article[aria-labelledby="title"] > #title, #amendar h2, #podrska .ri-support-title {
-    background-image: linear-gradient(180deg,#f7ed97 0%,#f6e47c 48%,#f0ce56 100%) !important;
+    background-image: var(--ri-title-two-tone) !important;
     background-clip: text;
     -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent !important;
+  }
+}
+#home.ri-reference-home .ri-show-brand > div,
+#romane.ri-reference-reader .ri-show-reader-name > span,
+.ri-show-search-overlay .ri-search-head h2, #ri-flight-title {
+  font-family: Georgia,"Times New Roman",serif !important;
+  font-style: normal !important;
+  font-weight: 700 !important;
+  color: #e8c879 !important;
+  -webkit-text-fill-color: #e8c879 !important;
+  text-shadow: none !important;
+}
+@supports ((background-clip:text) or (-webkit-background-clip:text)) {
+  #home.ri-reference-home .ri-show-brand > div,
+  #romane.ri-reference-reader .ri-show-reader-name > span,
+  .ri-show-search-overlay .ri-search-head h2, #ri-flight-title {
+    background-image: var(--ri-title-two-tone) !important;
+    background-clip: text !important;
+    -webkit-background-clip: text !important;
     -webkit-text-fill-color: transparent !important;
   }
 }
